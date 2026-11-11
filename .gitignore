@@ -1,0 +1,33 @@
+# Dados (grandes e/ou derivados de microdados): a coleta recria tudo
+data/bronze/*
+data/silver/*
+data/gold/*
+!data/*/.gitkeep
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# DuckDB
+*.duckdb
+*.duckdb.wal
+
+# Sistema/IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Bundle de CAs gerado pela coleta
+certs/
+
+# Material da disciplina (não redistribuir)
+Projeto - Descrição*.pdf
+
+# Segredos e arquivos temporários
+.env
+*.log
+*.tmp
+*~

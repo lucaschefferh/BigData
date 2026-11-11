@@ -1,0 +1,79 @@
+variavel,descricao,tipo,tamanho,anos,usada
+CO_ESCOLA,Código da Escola de conclusão do ensino médio²,Numérica,8.0,2024,False
+CO_MUNICIPIO_ESC,Código do município da escola,Numérica,7.0,"2019,2020,2021,2022,2023,2024",False
+CO_MUNICIPIO_PROVA,Código do município da aplicação da prova,Numérica,7.0,"2019,2020,2021,2022,2023,2024",True
+CO_PROVA_CH,Código do tipo de prova de Ciências Humanas,Numérica,4.0,"2019,2020,2021,2022,2023,2024",False
+CO_PROVA_CN,Código do tipo de prova de Ciências da Natureza,Numérica,4.0,"2019,2020,2021,2022,2023,2024",False
+CO_PROVA_LC,Código do tipo de prova de Linguagens e Códigos,Numérica,4.0,"2019,2020,2021,2022,2023,2024",False
+CO_PROVA_MT,Código do tipo de prova de Matemática,Numérica,4.0,"2019,2020,2021,2022,2023,2024",False
+CO_UF_ESC,Código da Unidade da Federação da escola,Numérica,2.0,"2019,2020,2021,2022,2023,2024",False
+CO_UF_PROVA,Código da Unidade da Federação da aplicação da prova,Alfanumérica,2.0,"2019,2020,2021,2022,2023,2024",True
+IN_TREINEIRO,Indica se o inscrito fez a prova com intuito de apenas treinar seus conhecimentos,Numérica,1.0,"2019,2020,2021,2022,2023,2024",True
+NO_MUNICIPIO_ESC,Nome do município da escola,Alfanumérica,150.0,"2019,2020,2021,2022,2023,2024",False
+NO_MUNICIPIO_PROVA,Nome do município da aplicação da prova,Alfanumérica,150.0,"2019,2020,2021,2022,2023,2024",False
+NU_ANO,Ano do Enem,Numérica,4.0,"2019,2020,2021,2022,2023,2024",True
+NU_INSCRICAO,Número de inscrição,Numérica,12.0,"2019,2020,2021,2022,2023,2024",False
+NU_NOTA_CH,Nota da prova de Ciências Humanas,Numérica,9.0,"2019,2020,2021,2022,2023,2024",True
+NU_NOTA_CN,Nota da prova de Ciências da Natureza,Numérica,9.0,"2019,2020,2021,2022,2023,2024",True
+NU_NOTA_COMP1,Nota da competência 1 - Demonstrar domínio da modalidade escrita formal da Língua Portuguesa.,Numérica,9.0,"2019,2020,2021,2022,2023,2024",True
+NU_NOTA_COMP2,"Nota da competência 2 - Compreender a proposta de redação e aplicar conceitos das várias áreas de conhecimento para desenvolver o tema, dentro dos limites estruturais do texto dissertativo-argumentativo em prosa.",Numérica,9.0,"2019,2020,2021,2022,2023,2024",True
+NU_NOTA_COMP3,"Nota da competência 3 - Selecionar, relacionar, organizar e interpretar informações, fatos, opiniões e argumentos em defesa de um ponto de vista.",Numérica,9.0,"2019,2020,2021,2022,2023,2024",True
+NU_NOTA_COMP4,Nota da competência 4 - Demonstrar conhecimento dos mecanismos linguísticos necessários para a construção da argumentação.,Numérica,9.0,"2019,2020,2021,2022,2023,2024",True
+NU_NOTA_COMP5,"Nota da competência 5 - Elaborar proposta de intervenção para o problema abordado, respeitando os direitos humanos.",Numérica,9.0,"2019,2020,2021,2022,2023,2024",True
+NU_NOTA_LC,Nota da prova de Linguagens e Códigos,Numérica,9.0,"2019,2020,2021,2022,2023,2024",True
+NU_NOTA_MT,Nota da prova de Matemática,Numérica,9.0,"2019,2020,2021,2022,2023,2024",True
+NU_NOTA_REDACAO,Nota da prova de redação,Numérica,9.0,"2019,2020,2021,2022,2023,2024",True
+NU_SEQUENCIAL,Número sequencial da linha de resultados¹,Numérica,12.0,2024,False
+Q001,"Até que série seu pai, ou o homem responsável por você, estudou?",Alfanumérica,1.0,"2019,2020,2021,2022,2023,2024",True
+Q002,"Até que série sua mãe, ou a mulher responsável por você, estudou?",Alfanumérica,1.0,"2019,2020,2021,2022,2023,2024",True
+Q003,"A partir da apresentação de algumas ocupações divididas em grupos ordenados, indique o grupo que contempla a ocupação mais próxima da ocupação do seu pai ou do homem responsável por você. (Se ele não estiver trabalhando, escolha uma ocupação pensando no último trabalho dele).",Alfanumérica,1.0,"2019,2020,2021,2022,2023,2024",False
+Q004,"A partir da apresentação de algumas ocupações divididas em grupos ordenados, indique o grupo que contempla a ocupação mais próxima da ocupação da sua mãe ou da mulher responsável por você. (Se ela não estiver trabalhando, escolha uma ocupação pensando no último trabalho dela).",Numérica,2.0,"2019,2020,2021,2022,2023,2024",False
+Q005,"Incluindo você, quantas pessoas moram atualmente em sua residência?",Numérica,2.0,"2019,2020,2021,2022,2023,2024",False
+Q006,Você possui renda?,Alfanumérica,1.0,"2019,2020,2021,2022,2023,2024",True
+Q007,Qual é a renda mensal de sua família? (Considere a sua renda com a das pessoas que moram com você.),Alfanumérica,1.0,"2019,2020,2021,2022,2023,2024",True
+Q008,"Em sua casa, você ou a pessoa responsável pela sua família costuma contratar os serviços de um(a) empregado(a) doméstico(a)?",Alfanumérica,1.0,"2019,2020,2021,2022,2023,2024",False
+Q009,"Em sua casa, existe banheiro?",Alfanumérica,1.0,"2019,2020,2021,2022,2023,2024",False
+Q010,"Em sua casa, existe quarto para dormir?",Alfanumérica,1.0,"2019,2020,2021,2022,2023,2024",False
+Q011,"Incluindo você, as pessoas com quem você mora têm carro?",Alfanumérica,1.0,"2019,2020,2021,2022,2023,2024",False
+Q012,"Incluindo você, as pessoas com quem você mora têm motocicleta?",Alfanumérica,1.0,"2019,2020,2021,2022,2023,2024",False
+Q013,"Em sua casa, existe geladeira?",Alfanumérica,1.0,"2019,2020,2021,2022,2023,2024",False
+Q014,"Em sua casa, existe freezer independente (vertical ou horizontal)? (Não considere a segunda porta da geladeira.)",Alfanumérica,1.0,"2019,2020,2021,2022,2023,2024",False
+Q015,"Em sua casa, existe máquina de lavar roupa? (Não considere o tanquinho.)",Alfanumérica,1.0,"2019,2020,2021,2022,2023,2024",False
+Q016,"Em sua casa, existe micro-ondas?",Alfanumérica,1.0,"2019,2020,2021,2022,2023,2024",False
+Q017,"Em sua casa, existe aspirador de pó?",Alfanumérica,1.0,"2019,2020,2021,2022,2023,2024",False
+Q018,"Em sua casa, existe aparelho de TV?",Alfanumérica,1.0,"2019,2020,2021,2022,2023,2024",False
+Q019,"Em sua casa, existe TV por assinatura?",Alfanumérica,1.0,"2019,2020,2021,2022,2023,2024",False
+Q020,"Em sua casa, existe acesso à internet por rede wi-fi?",Alfanumérica,1.0,"2019,2020,2021,2022,2023,2024",True
+Q021,"Em sua casa, existe computador/notebook?",Alfanumérica,1.0,"2019,2020,2021,2022,2023,2024",True
+Q022,"Incluindo você, as pessoas com quem você mora têm telefone celular?",Alfanumérica,1.0,"2019,2020,2021,2022,2023,2024",False
+Q023,Em que tipo de escola você frequentou ou frequenta o Ensino Médio?,Alfanumérica,1.0,"2019,2020,2021,2022,2023,2024",True
+Q024,Na sua residência tem computador?,Alfanumérica,1.0,"2019,2020,2021,2022,2023",True
+Q025,Na sua residência tem acesso à Internet?,Alfanumérica,1.0,"2019,2020,2021,2022,2023",True
+SG_UF_ESC,Sigla da Unidade da Federação da escola,Alfanumérica,2.0,"2019,2020,2021,2022,2023,2024",False
+SG_UF_PROVA,Sigla da Unidade da Federação da aplicação da prova,Alfanumérica,2.0,"2019,2020,2021,2022,2023,2024",True
+TP_ANO_CONCLUIU,Ano de Conclusão do Ensino Médio,Numérica,1.0,"2019,2020,2021,2022,2023,2024",False
+TP_COR_RACA,Cor/raça,Numérica,1.0,"2019,2020,2021,2022,2023,2024",True
+TP_DEPENDENCIA_ADM_ESC,Dependência administrativa (Escola),Numérica,1.0,"2019,2020,2021,2022,2023,2024",True
+TP_ENSINO,Tipo de instituição que concluiu ou concluirá o Ensino Médio,Numérica,1.0,"2019,2020,2021,2022,2023,2024",False
+TP_ESCOLA,Tipo de escola do Ensino Médio,Numérica,1.0,"2019,2020,2021,2022,2023",True
+TP_ESTADO_CIVIL,Estado Civil,Numérica,1.0,"2019,2020,2021,2022,2023,2024",False
+TP_FAIXA_ETARIA,Faixa etária,Numérica,2.0,"2019,2020,2021,2022,2023,2024",True
+TP_LINGUA,Língua Estrangeira,Numérica,1.0,"2019,2020,2021,2022,2023,2024",True
+TP_LOCALIZACAO_ESC,Localização (Escola),Numérica,1.0,"2019,2020,2021,2022,2023,2024",True
+TP_NACIONALIDADE,Nacionalidade,Numérica,1.0,"2019,2020,2021,2022,2023,2024",False
+TP_PRESENCA_CH,Presença na prova objetiva de Ciências Humanas,Numérica,1.0,"2019,2020,2021,2022,2023,2024",True
+TP_PRESENCA_CN,Presença na prova objetiva de Ciências da Natureza,Numérica,1.0,"2019,2020,2021,2022,2023,2024",True
+TP_PRESENCA_LC,Presença na prova objetiva de Linguagens e Códigos,Numérica,1.0,"2019,2020,2021,2022,2023,2024",True
+TP_PRESENCA_MT,Presença na prova objetiva de Matemática,Numérica,1.0,"2019,2020,2021,2022,2023,2024",True
+TP_SEXO,Sexo,Alfanumérica,1.0,"2019,2020,2021,2022,2023,2024",True
+TP_SIT_FUNC_ESC,Situação de funcionamento (Escola),Numérica,1.0,"2019,2020,2021,2022,2023,2024",False
+TP_STATUS_REDACAO,Situação da redação do participante,Numérica,1.0,"2019,2020,2021,2022,2023,2024",True
+TP_ST_CONCLUSAO,Situação de conclusão do Ensino Médio,Numérica,1.0,"2019,2020,2021,2022,2023,2024",True
+TX_GABARITO_CH,Vetor com o gabarito da parte objetiva da prova de Ciências Humanas,Alfanumérica,45.0,"2019,2020,2021,2022,2023,2024",False
+TX_GABARITO_CN,Vetor com o gabarito da parte objetiva da prova de Ciências da Natureza,Alfanumérica,45.0,"2019,2020,2021,2022,2023,2024",False
+TX_GABARITO_LC,Vetor com o gabarito da parte objetiva da prova de Linguagens e Códigos,Alfanumérica,50.0,"2019,2020,2021,2022,2023,2024",False
+TX_GABARITO_MT,Vetor com o gabarito da parte objetiva da prova de Matemática,Alfanumérica,45.0,"2019,2020,2021,2022,2023,2024",False
+TX_RESPOSTAS_CH,Vetor com as respostas da parte objetiva da prova de Ciências Humanas³,Alfanumérica,45.0,"2019,2020,2021,2022,2023,2024",False
+TX_RESPOSTAS_CN,Vetor com as respostas da parte objetiva da prova de Ciências da Natureza,Alfanumérica,45.0,"2019,2020,2021,2022,2023,2024",False
+TX_RESPOSTAS_LC,Vetor com as respostas da parte objetiva da prova de Linguagens e Códigos,Alfanumérica,45.0,"2019,2020,2021,2022,2023,2024",False
+TX_RESPOSTAS_MT,Vetor com as respostas da parte objetiva da prova de Matemática³,Alfanumérica,45.0,"2019,2020,2021,2022,2023,2024",False

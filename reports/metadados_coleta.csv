@@ -1,0 +1,8 @@
+ano,tabela,url,data_download,arquivos_no_zip,tamanho_zip_mb,tamanho_csv_mb,tamanho_parquet_mb,reducao_parquet_pct,linhas,colunas,tempo_leitura_csv_s,tempo_leitura_parquet_s
+2019,dados,https://download.inep.gov.br/microdados/microdados_enem_2019.zip,2026-10-28T17:06:57,81,629.0,2296.4,407.5,82.3,5095171,76,6.04,0.03
+2020,dados,https://download.inep.gov.br/microdados/microdados_enem_2020.zip,2026-10-28T17:10:49,104,592.0,1930.8,338.9,82.4,5783109,76,5.65,0.02
+2021,dados,https://download.inep.gov.br/microdados/microdados_enem_2021.zip,2026-10-28T17:13:14,114,475.1,1438.1,258.1,82.1,3389832,76,3.44,0.03
+2022,dados,https://download.inep.gov.br/microdados/microdados_enem_2022.zip,2026-10-28T17:16:00,118,592.0,1495.5,267.3,82.1,3476105,76,3.43,0.02
+2023,dados,https://download.inep.gov.br/microdados/microdados_enem_2023.zip,2026-10-28T17:18:28,89,524.1,1694.8,297.8,82.4,3933955,76,4.14,0.03
+2024,participantes,https://download.inep.gov.br/microdados/microdados_enem_2024.zip,2026-10-28T17:20:53,25,501.7,440.6,47.8,89.1,4332944,38,1.17,0.03
+2024,resultados,https://download.inep.gov.br/microdados/microdados_enem_2024.zip,2026-10-28T17:20:53,25,501.7,1605.5,313.4,80.5,4332944,42,3.64,0.03
