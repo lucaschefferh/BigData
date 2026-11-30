@@ -1,0 +1,49 @@
+Finalize GroupAggregate  (cost=30090.14..30098.84 rows=60 width=81) (actual time=404.647..409.195 rows=50 loops=1)
+  Group Key: t.ano_edicao, g.regiao
+  Buffers: shared hit=12454
+  ->  Gather Merge  (cost=30090.14..30097.04 rows=60 width=81) (actual time=404.633..409.116 rows=100 loops=1)
+        Workers Planned: 1
+        Workers Launched: 1
+        Buffers: shared hit=12454
+        ->  Sort  (cost=29090.13..29090.28 rows=60 width=81) (actual time=400.936..400.943 rows=50 loops=2)
+              Sort Key: t.ano_edicao, g.regiao
+              Sort Method: quicksort  Memory: 31kB
+              Buffers: shared hit=12454
+              Worker 0:  Sort Method: quicksort  Memory: 31kB
+              ->  Partial HashAggregate  (cost=29087.61..29088.36 rows=60 width=81) (actual time=400.869..400.893 rows=50 loops=2)
+                    Group Key: t.ano_edicao, g.regiao
+                    Batches: 1  Memory Usage: 48kB
+                    Buffers: shared hit=12439
+                    Worker 0:  Batches: 1  Memory Usage: 48kB
+                    ->  Hash Join  (cost=3127.96..22577.34 rows=434018 width=19) (actual time=16.726..307.052 rows=368108 loops=2)
+                          Hash Cond: (f.municipio_prova_sk = g.municipio_sk)
+                          Buffers: shared hit=12439
+                          ->  Hash Join  (cost=2949.59..21258.80 rows=434018 width=16) (actual time=15.338..239.023 rows=368108 loops=2)
+                                Hash Cond: (f.tempo_sk = t.tempo_sk)
+                                Buffers: shared hit=12322
+                                ->  Parallel Hash Join  (cost=2948.37..19635.44 rows=434018 width=16) (actual time=15.307..177.300 rows=368108 loops=2)
+                                      Hash Cond: (f.perfil_sk = p.perfil_sk)
+                                      Buffers: shared hit=12320
+                                      ->  Parallel Seq Scan on fato_inscricao f  (cost=0.00..15418.07 rows=483407 width=20) (actual time=0.006..31.620 rows=410896 loops=2)
+                                            Buffers: shared hit=10584
+                                      ->  Parallel Hash  (cost=2307.25..2307.25 rows=51289 width=4) (actual time=14.773..14.774 rows=43684 loops=2)
+                                            Buckets: 131072  Batches: 1  Memory Usage: 4480kB
+                                            Buffers: shared hit=1736
+                                            ->  Parallel Seq Scan on dim_perfil p  (cost=0.00..2307.25 rows=51289 width=4) (actual time=0.008..7.599 rows=43684 loops=2)
+                                                  Filter: (treineiro IS NOT TRUE)
+                                                  Rows Removed by Filter: 4872
+                                                  Buffers: shared hit=1736
+                                ->  Hash  (cost=1.10..1.10 rows=10 width=4) (actual time=0.018..0.019 rows=10 loops=2)
+                                      Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                      Buffers: shared hit=2
+                                      ->  Seq Scan on dim_tempo t  (cost=0.00..1.10 rows=10 width=4) (actual time=0.014..0.015 rows=10 loops=2)
+                                            Buffers: shared hit=2
+                          ->  Hash  (cost=108.72..108.72 rows=5572 width=11) (actual time=1.362..1.362 rows=5572 loops=2)
+                                Buckets: 8192  Batches: 1  Memory Usage: 310kB
+                                Buffers: shared hit=106
+                                ->  Seq Scan on dim_geografia g  (cost=0.00..108.72 rows=5572 width=11) (actual time=0.013..0.581 rows=5572 loops=2)
+                                      Buffers: shared hit=106
+Planning:
+  Buffers: shared hit=24
+Planning Time: 0.431 ms
+Execution Time: 409.272 ms

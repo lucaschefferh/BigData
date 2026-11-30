@@ -1,0 +1,67 @@
+== Physical Plan ==
+AdaptiveSparkPlan (10)
++- HashAggregate (9)
+   +- Exchange (8)
+      +- HashAggregate (7)
+         +- Project (6)
+            +- BroadcastHashJoin LeftOuter BuildRight (5)
+               :- Scan parquet  (1)
+               +- BroadcastExchange (4)
+                  +- Filter (3)
+                     +- Scan parquet  (2)
+
+
+(1) Scan parquet 
+Output [10]: [codigo_uf#1, regiao#2, nota_mt#19, presente_dia1#20, faltou_algum_dia#22, redacao_valida#24, nota_redacao#25, treineiro#40, ano#49, sigla_uf#50]
+Batched: true
+Location: InMemoryFileIndex [hdfs://namenode:8020/datalake/silver/resultados]
+ReadSchema: struct<codigo_uf:tinyint,regiao:string,nota_mt:float,presente_dia1:boolean,faltou_algum_dia:boolean,redacao_valida:boolean,nota_redacao:smallint,treineiro:boolean>
+
+(2) Scan parquet 
+Output [3]: [codigo#122L, ano#123L, populacao#124L]
+Batched: true
+Location: InMemoryFileIndex [hdfs://namenode:8020/datalake/bronze/ibge/populacao_uf.parquet]
+PushedFilters: [IsNotNull(codigo), IsNotNull(ano)]
+ReadSchema: struct<codigo:bigint,ano:bigint,populacao:bigint>
+
+(3) Filter
+Input [3]: [codigo#122L, ano#123L, populacao#124L]
+Condition : (isnotnull(codigo#122L) AND isnotnull(ano#123L))
+
+(4) BroadcastExchange
+Input [3]: [codigo#122L, ano#123L, populacao#124L]
+Arguments: HashedRelationBroadcastMode(List(input[0, bigint, false], input[1, bigint, false]),false), [plan_id=1838]
+
+(5) BroadcastHashJoin
+Left keys [2]: [cast(codigo_uf#1 as bigint), cast(ano#49 as bigint)]
+Right keys [2]: [codigo#122L, ano#123L]
+Join type: LeftOuter
+Join condition: None
+
+(6) Project
+Output [11]: [codigo_uf#1, regiao#2, nota_mt#19, presente_dia1#20, faltou_algum_dia#22, redacao_valida#24, nota_redacao#25, treineiro#40, ano#49, sigla_uf#50, populacao#124L]
+Input [13]: [codigo_uf#1, regiao#2, nota_mt#19, presente_dia1#20, faltou_algum_dia#22, redacao_valida#24, nota_redacao#25, treineiro#40, ano#49, sigla_uf#50, codigo#122L, ano#123L, populacao#124L]
+
+(7) HashAggregate
+Input [11]: [codigo_uf#1, regiao#2, nota_mt#19, presente_dia1#20, faltou_algum_dia#22, redacao_valida#24, nota_redacao#25, treineiro#40, ano#49, sigla_uf#50, populacao#124L]
+Keys [4]: [ano#49, codigo_uf#1, sigla_uf#50, regiao#2]
+Functions [6]: [partial_count(1), partial_sum(cast(presente_dia1#20 as int)), partial_avg(cast(faltou_algum_dia#22 as int)), partial_avg(CASE WHEN NOT (treineiro#40 <=> true) THEN nota_mt#19 END), partial_avg(CASE WHEN (NOT (treineiro#40 <=> true) AND redacao_valida#24) THEN nota_redacao#25 END), partial_max(populacao#124L)]
+Aggregate Attributes [9]: [count#2214L, sum#2215L, sum#2216, count#2217L, sum#2218, count#2219L, sum#2220, count#2221L, max#2222L]
+Results [13]: [ano#49, codigo_uf#1, sigla_uf#50, regiao#2, count#2223L, sum#2224L, sum#2225, count#2226L, sum#2227, count#2228L, sum#2229, count#2230L, max#2231L]
+
+(8) Exchange
+Input [13]: [ano#49, codigo_uf#1, sigla_uf#50, regiao#2, count#2223L, sum#2224L, sum#2225, count#2226L, sum#2227, count#2228L, sum#2229, count#2230L, max#2231L]
+Arguments: hashpartitioning(ano#49, codigo_uf#1, sigla_uf#50, regiao#2, 24), ENSURE_REQUIREMENTS, [plan_id=1843]
+
+(9) HashAggregate
+Input [13]: [ano#49, codigo_uf#1, sigla_uf#50, regiao#2, count#2223L, sum#2224L, sum#2225, count#2226L, sum#2227, count#2228L, sum#2229, count#2230L, max#2231L]
+Keys [4]: [ano#49, codigo_uf#1, sigla_uf#50, regiao#2]
+Functions [6]: [count(1), sum(cast(presente_dia1#20 as int)), avg(cast(faltou_algum_dia#22 as int)), avg(CASE WHEN NOT (treineiro#40 <=> true) THEN nota_mt#19 END), avg(CASE WHEN (NOT (treineiro#40 <=> true) AND redacao_valida#24) THEN nota_redacao#25 END), max(populacao#124L)]
+Aggregate Attributes [6]: [count(1)#2195L, sum(cast(presente_dia1#20 as int))#2197L, avg(cast(faltou_algum_dia#22 as int))#2198, avg(CASE WHEN NOT (treineiro#40 <=> true) THEN nota_mt#19 END)#2199, avg(CASE WHEN (NOT (treineiro#40 <=> true) AND redacao_valida#24) THEN nota_redacao#25 END)#2200, max(populacao#124L)#2201L]
+Results [11]: [ano#49, codigo_uf#1, sigla_uf#50, regiao#2, count(1)#2195L AS inscritos#2188L, sum(cast(presente_dia1#20 as int))#2197L AS presentes_dia1#2189L, avg(cast(faltou_algum_dia#22 as int))#2198 AS taxa_falta_algum_dia#2190, avg(CASE WHEN NOT (treineiro#40 <=> true) THEN nota_mt#19 END)#2199 AS media_mt#2191, avg(CASE WHEN (NOT (treineiro#40 <=> true) AND redacao_valida#24) THEN nota_redacao#25 END)#2200 AS media_redacao#2192, max(populacao#124L)#2201L AS populacao#2193L, ((cast(count(1)#2195L as double) / cast(max(populacao#124L)#2201L as double)) * 100000.0) AS inscritos_100mil_hab#2194]
+
+(10) AdaptiveSparkPlan
+Output [11]: [ano#49, codigo_uf#1, sigla_uf#50, regiao#2, inscritos#2188L, presentes_dia1#2189L, taxa_falta_algum_dia#2190, media_mt#2191, media_redacao#2192, populacao#2193L, inscritos_100mil_hab#2194]
+Arguments: isFinalPlan=false
+
+

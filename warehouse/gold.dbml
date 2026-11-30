@@ -1,0 +1,92 @@
+// Esquema estrela da Gold — cole em https://dbdiagram.io para gerar o diagrama
+Table fato_inscricao {
+  ano smallint [note: 'partição; = dim_tempo.ano_edicao']
+  tempo_sk int [ref: > dim_tempo.tempo_sk]
+  municipio_prova_sk int [ref: > dim_geografia.municipio_sk, note: 'papel: município da prova']
+  municipio_escola_sk int [ref: > dim_geografia.municipio_sk, note: 'papel: município da escola (0 = não informado)']
+  perfil_sk int [ref: > dim_perfil.perfil_sk]
+  escola_sk int [ref: > dim_escola.escola_sk]
+  participacao_sk int [ref: > dim_participacao.participacao_sk]
+  nota_cn float [note: 'não aditiva']
+  nota_ch float
+  nota_lc float
+  nota_mt float
+  nota_redacao smallint
+  comp1 smallint
+  comp2 smallint
+  comp3 smallint
+  comp4 smallint
+  comp5 smallint
+  presente_dia1 tinyint [note: 'aditiva (0/1)']
+  presente_dia2 tinyint
+  faltou_algum_dia tinyint
+  branco_cn tinyint
+  branco_ch tinyint
+  branco_lc tinyint
+  branco_mt tinyint
+  redacao_valida tinyint
+  redacao_inconsistente tinyint
+  suspeita_duplicata tinyint
+  duplicata_aparente_ausente tinyint
+  Note: 'Grão: 1 linha = 1 inscrição em 1 edição do ENEM (54.629.733 linhas)'
+}
+Table dim_tempo {
+  tempo_sk int [pk]
+  ano_edicao smallint
+  ano_aplicacao smallint
+  mes_aplicacao tinyint
+  mes_ano_prova varchar
+  periodo varchar [note: 'pré-pandemia | pandemia | pós-pandemia']
+}
+Table dim_geografia {
+  municipio_sk int [pk, note: '0 = não informado']
+  codigo_municipio int [note: 'código IBGE de 7 dígitos']
+  nome_municipio varchar
+  codigo_uf tinyint
+  sigla_uf varchar
+  nome_uf varchar
+  regiao varchar
+}
+Table dim_perfil {
+  perfil_sk int [pk]
+  faixa_etaria_grupo varchar
+  sexo varchar
+  cor_raca varchar
+  situacao_conclusao varchar
+  treineiro boolean
+  renda_letra varchar
+  renda_faixa varchar
+  renda_sm float
+  internet_em_casa boolean
+  computador_em_casa boolean
+  escolaridade_mae varchar
+  tipo_escola_declarada varchar
+  perfil_vinculado boolean [note: 'false em 2024 (sem chave entre PARTICIPANTES e RESULTADOS)']
+}
+Table dim_escola {
+  escola_sk int [pk]
+  rede_escola varchar
+  rede_grupo varchar
+  localizacao_escola varchar
+}
+Table dim_participacao {
+  participacao_sk int [pk]
+  presenca_cn varchar
+  presenca_ch varchar
+  presenca_lc varchar
+  presenca_mt varchar
+  situacao_redacao varchar
+  lingua_estrangeira varchar
+}
+Table fato_populacao_uf {
+  codigo_uf tinyint [ref: > dim_geografia.codigo_uf]
+  ano smallint
+  populacao bigint
+  fonte_pop varchar
+}
+Table fato_populacao_municipio {
+  codigo_municipio int [ref: > dim_geografia.codigo_municipio]
+  ano smallint
+  populacao bigint
+  fonte_pop varchar
+}

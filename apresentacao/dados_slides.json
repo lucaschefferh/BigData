@@ -1,0 +1,120 @@
+{
+ "e5": {
+  "rotulos": [
+   "0,5 mi",
+   "3,4 mi",
+   "12,6 mi",
+   "50,3 mi"
+  ],
+  "series": {
+   "pandas": [
+    1.08,
+    null,
+    null,
+    null
+   ],
+   "duckdb": [
+    0.27,
+    0.68,
+    2.06,
+    8.34
+   ],
+   "pyspark_cluster": [
+    2.17,
+    4.11,
+    18.03,
+    55.85
+   ]
+  }
+ },
+ "e2": {
+  "n": [
+   1,
+   2,
+   3,
+   4,
+   6
+  ],
+  "speedup": [
+   1.0,
+   1.86,
+   2.18,
+   2.37,
+   1.87
+  ],
+  "seg": [
+   44.4,
+   23.9,
+   20.3,
+   18.8,
+   23.8
+  ]
+ },
+ "e3": {
+  "rotulos": [
+   "CSV",
+   "CSV + gzip",
+   "ORC",
+   "Parquet snappy",
+   "Parquet zstd"
+  ],
+  "mb": [
+   468.1,
+   58.2,
+   42.9,
+   35.2,
+   34.2
+  ],
+  "s": [
+   3.65,
+   4.45,
+   0.51,
+   0.64,
+   0.5
+  ]
+ },
+ "e4": {
+  "rotulos": [
+   "Taxa de falta por ano",
+   "MT por renda × rede",
+   "Top 10 UFs por inscritos/100 mil"
+  ],
+  "silver": [
+   0.99,
+   2.0,
+   0.37
+  ],
+  "estrela": [
+   0.75,
+   1.45,
+   0.65
+  ],
+  "agregada": [
+   null,
+   null,
+   0.06
+  ]
+ },
+ "nuvem": {
+  "rotulos": [
+   "Agregadas (2 consultas)",
+   "Seletivas, 1 ano (2)",
+   "Varreduras (6)"
+  ],
+  "spark_sql": [
+   167.0,
+   652.0,
+   337.0
+  ],
+  "supabase": [
+   25.0,
+   45.0,
+   205.0
+  ],
+  "mongodb_atlas": [
+   24.0,
+   70.0,
+   1106.0
+  ]
+ }
+}

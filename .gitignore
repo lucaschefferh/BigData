@@ -31,3 +31,13 @@ Projeto - Descrição*.pdf
 *.log
 *.tmp
 *~
+
+# Parte 2: credenciais e artefatos locais
+**/.streamlit/secrets.toml
+*.env
+!.env.example
+spark-events/
+hdfs/data/
+
+# Enunciado da Parte 2 (material da disciplina)
+Parte 2/

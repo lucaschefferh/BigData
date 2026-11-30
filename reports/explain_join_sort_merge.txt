@@ -1,0 +1,91 @@
+== Physical Plan ==
+AdaptiveSparkPlan (15)
++- HashAggregate (14)
+   +- Exchange (13)
+      +- HashAggregate (12)
+         +- Project (11)
+            +- SortMergeJoin LeftOuter (10)
+               :- Sort (4)
+               :  +- Exchange (3)
+               :     +- Project (2)
+               :        +- Scan parquet  (1)
+               +- Sort (9)
+                  +- Exchange (8)
+                     +- Project (7)
+                        +- Filter (6)
+                           +- Scan parquet  (5)
+
+
+(1) Scan parquet 
+Output [3]: [codigo_municipio_prova#3, ano#49, sigla_uf#50]
+Batched: true
+Location: InMemoryFileIndex [hdfs://namenode:8020/datalake/silver/resultados]
+ReadSchema: struct<codigo_municipio_prova:int>
+
+(2) Project
+Output [1]: [codigo_municipio_prova#3]
+Input [3]: [codigo_municipio_prova#3, ano#49, sigla_uf#50]
+
+(3) Exchange
+Input [1]: [codigo_municipio_prova#3]
+Arguments: hashpartitioning(codigo_municipio_prova#3, 24), ENSURE_REQUIREMENTS, [plan_id=30]
+
+(4) Sort
+Input [1]: [codigo_municipio_prova#3]
+Arguments: [codigo_municipio_prova#3 ASC NULLS FIRST], false, 0
+
+(5) Scan parquet 
+Output [1]: [codigo_municipio#102L]
+Batched: true
+Location: InMemoryFileIndex [hdfs://namenode:8020/datalake/bronze/ibge/municipios.parquet]
+ReadSchema: struct<codigo_municipio:bigint>
+
+(6) Filter
+Input [1]: [codigo_municipio#102L]
+Condition : isnotnull(cast(codigo_municipio#102L as int))
+
+(7) Project
+Output [1]: [cast(codigo_municipio#102L as int) AS codigo_municipio#118]
+Input [1]: [codigo_municipio#102L]
+
+(8) Exchange
+Input [1]: [codigo_municipio#118]
+Arguments: hashpartitioning(codigo_municipio#118, 24), ENSURE_REQUIREMENTS, [plan_id=31]
+
+(9) Sort
+Input [1]: [codigo_municipio#118]
+Arguments: [codigo_municipio#118 ASC NULLS FIRST], false, 0
+
+(10) SortMergeJoin
+Left keys [1]: [codigo_municipio_prova#3]
+Right keys [1]: [codigo_municipio#118]
+Join type: LeftOuter
+Join condition: None
+
+(11) Project
+Output: []
+Input [2]: [codigo_municipio_prova#3, codigo_municipio#118]
+
+(12) HashAggregate
+Input: []
+Keys: []
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#297L]
+Results [1]: [count#298L]
+
+(13) Exchange
+Input [1]: [count#298L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=38]
+
+(14) HashAggregate
+Input [1]: [count#298L]
+Keys: []
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#241L]
+Results [1]: [count(1)#241L AS count(1)#295L]
+
+(15) AdaptiveSparkPlan
+Output [1]: [count(1)#295L]
+Arguments: isFinalPlan=false
+
+

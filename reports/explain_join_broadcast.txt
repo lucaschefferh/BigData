@@ -1,0 +1,76 @@
+== Physical Plan ==
+AdaptiveSparkPlan (12)
++- HashAggregate (11)
+   +- Exchange (10)
+      +- HashAggregate (9)
+         +- Project (8)
+            +- BroadcastHashJoin LeftOuter BuildRight (7)
+               :- Project (2)
+               :  +- Scan parquet  (1)
+               +- BroadcastExchange (6)
+                  +- Project (5)
+                     +- Filter (4)
+                        +- Scan parquet  (3)
+
+
+(1) Scan parquet 
+Output [3]: [codigo_municipio_prova#3, ano#49, sigla_uf#50]
+Batched: true
+Location: InMemoryFileIndex [hdfs://namenode:8020/datalake/silver/resultados]
+ReadSchema: struct<codigo_municipio_prova:int>
+
+(2) Project
+Output [1]: [codigo_municipio_prova#3]
+Input [3]: [codigo_municipio_prova#3, ano#49, sigla_uf#50]
+
+(3) Scan parquet 
+Output [2]: [codigo_municipio#102L, nome_municipio#103]
+Batched: true
+Location: InMemoryFileIndex [hdfs://namenode:8020/datalake/bronze/ibge/municipios.parquet]
+ReadSchema: struct<codigo_municipio:bigint,nome_municipio:string>
+
+(4) Filter
+Input [2]: [codigo_municipio#102L, nome_municipio#103]
+Condition : isnotnull(cast(codigo_municipio#102L as int))
+
+(5) Project
+Output [2]: [cast(codigo_municipio#102L as int) AS codigo_municipio#118, nome_municipio#103]
+Input [2]: [codigo_municipio#102L, nome_municipio#103]
+
+(6) BroadcastExchange
+Input [2]: [codigo_municipio#118, nome_municipio#103]
+Arguments: HashedRelationBroadcastMode(List(cast(input[0, int, true] as bigint)),false), [plan_id=1119]
+
+(7) BroadcastHashJoin
+Left keys [1]: [codigo_municipio_prova#3]
+Right keys [1]: [codigo_municipio#118]
+Join type: LeftOuter
+Join condition: None
+
+(8) Project
+Output [1]: [nome_municipio#103]
+Input [3]: [codigo_municipio_prova#3, codigo_municipio#118, nome_municipio#103]
+
+(9) HashAggregate
+Input [1]: [nome_municipio#103]
+Keys: []
+Functions [2]: [partial_count(1), partial_sum(cast(isnull(nome_municipio#103) as int))]
+Aggregate Attributes [2]: [count#1324L, sum#1325L]
+Results [2]: [count#1326L, sum#1327L]
+
+(10) Exchange
+Input [2]: [count#1326L, sum#1327L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1124]
+
+(11) HashAggregate
+Input [2]: [count#1326L, sum#1327L]
+Keys: []
+Functions [2]: [count(1), sum(cast(isnull(nome_municipio#103) as int))]
+Aggregate Attributes [2]: [count(1)#1265L, sum(cast(isnull(nome_municipio#103) as int))#1267L]
+Results [2]: [count(1)#1265L AS n#1266L, sum(cast(isnull(nome_municipio#103) as int))#1267L AS sem_match#1268L]
+
+(12) AdaptiveSparkPlan
+Output [2]: [n#1266L, sem_match#1268L]
+Arguments: isFinalPlan=false
+
+

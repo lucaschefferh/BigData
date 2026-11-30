@@ -1,0 +1,6 @@
+formato,tamanho_mb
+csv,468.1
+csv_gzip,58.2
+parquet_snappy,35.2
+parquet_zstd,34.2
+orc,42.9

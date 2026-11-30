@@ -1,0 +1,111 @@
+# Ambiente da Parte 2: HDFS (1 NameNode + 2 DataNodes) e Spark standalone (1 master + 2 workers).
+#   docker compose up -d            sobe o cluster
+#   docker compose down             derruba (os dados do HDFS ficam nos volumes)
+#   docker compose down -v          derruba e APAGA o HDFS
+# UIs: HDFS http://localhost:9870 · Spark master http://localhost:8080 · Spark app http://localhost:4040
+name: enem
+
+x-hadoop: &hadoop
+  image: apache/hadoop:3.3.6
+  user: root
+  env_file: ./hdfs/hadoop.env
+  networks: [bigdata]
+
+x-spark: &spark
+  image: apache/spark:3.5.3-python3
+  user: root
+  networks: [bigdata]
+  volumes:
+    - ./spark:/opt/jobs:ro
+    - ./data/bronze:/bronze_local:ro
+    - ./data/gold:/gold_local
+    - ./spark-events:/spark-events
+    - ./reports:/reports
+    - ./benchmarks:/benchmarks
+    - ./warehouse:/warehouse:ro
+  environment:
+    SPARK_NO_DAEMONIZE: "true"
+
+services:
+  namenode:
+    <<: *hadoop
+    hostname: namenode
+    # formata só na primeira subida (o volume persiste entre reinícios)
+    command: ["bash", "-c", "[ -d /hadoop/dfs/name/current ] || hdfs namenode -format -nonInteractive; exec hdfs namenode"]
+    ports: ["9870:9870"]
+    volumes: [namenode:/hadoop/dfs/name]
+    mem_limit: 1g
+
+  datanode1:
+    <<: *hadoop
+    hostname: datanode1
+    command: ["hdfs", "datanode"]
+    volumes: [datanode1:/hadoop/dfs/data]
+    depends_on: [namenode]
+    mem_limit: 768m
+
+  datanode2:
+    <<: *hadoop
+    hostname: datanode2
+    command: ["hdfs", "datanode"]
+    volumes: [datanode2:/hadoop/dfs/data]
+    depends_on: [namenode]
+    mem_limit: 768m
+
+  spark-master:
+    <<: *spark
+    hostname: spark-master
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master"]
+    ports: ["8080:8080", "7077:7077", "4040:4040"]
+    # o driver roda aqui; o metastore (Derby embutido) fica num volume para o catálogo sobreviver às sessões
+    volumes:
+      - ./spark:/opt/jobs:ro
+      - ./data/bronze:/bronze_local:ro
+      - ./data/gold:/gold_local
+      - ./spark-events:/spark-events
+      - ./reports:/reports
+      - ./benchmarks:/benchmarks
+      - ./warehouse:/warehouse:ro
+      - metastore:/metastore
+    mem_limit: 2g
+    depends_on: [namenode]
+
+  # Spark UI dos jobs já finalizados (lê os event logs de ./spark-events)
+  spark-history:
+    <<: *spark
+    hostname: spark-history
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.history.HistoryServer"]
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+      SPARK_HISTORY_OPTS: "-Dspark.history.fs.logDirectory=file:/spark-events"
+    ports: ["18080:18080"]
+    mem_limit: 768m
+
+  spark-worker1:
+    <<: *spark
+    hostname: spark-worker1
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077"]
+    environment:
+      SPARK_WORKER_CORES: "3"
+      SPARK_WORKER_MEMORY: "2500m"
+    mem_limit: 3g
+    depends_on: [spark-master]
+
+  spark-worker2:
+    <<: *spark
+    hostname: spark-worker2
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077"]
+    environment:
+      SPARK_WORKER_CORES: "3"
+      SPARK_WORKER_MEMORY: "2500m"
+    mem_limit: 3g
+    depends_on: [spark-master]
+
+networks:
+  bigdata:
+
+volumes:
+  metastore:
+  namenode:
+  datanode1:
+  datanode2:

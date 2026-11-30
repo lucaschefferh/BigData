@@ -1,0 +1,5 @@
+ano,tabela,url,data_download,arquivos_no_zip,tamanho_zip_mb,tamanho_csv_mb,tamanho_parquet_mb,reducao_parquet_pct,linhas,colunas,tempo_leitura_csv_s,tempo_leitura_parquet_s
+2015,dados,https://download.inep.gov.br/microdados/microdados_enem_2015.zip,2026-11-24T13:15:15,52,939.9,3869.7,652.8,83.1,7746427,105,5.88,0.03
+2016,dados,https://download.inep.gov.br/microdados/microdados_enem_2016.zip,2026-11-24T13:20:52,57,999.0,4135.4,702.4,83.0,8627179,105,5.54,0.03
+2017,dados,https://download.inep.gov.br/microdados/microdados_enem_2017.zip,2026-11-24T13:24:58,86,787.9,2873.0,505.7,82.4,6731278,78,3.86,0.01
+2018,dados,https://download.inep.gov.br/microdados/microdados_enem_2018.zip,2026-11-24T13:28:22,67,627.4,2473.0,428.4,82.7,5513733,78,3.36,0.02

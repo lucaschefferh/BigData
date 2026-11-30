@@ -1,0 +1,13 @@
+# Dependências ADICIONAIS da Parte 2 (instale junto com o requirements.txt da Parte 1, que não foi alterado):
+#   pip install -r requirements.txt -r requirements_parte2.txt
+# O Spark e o Hadoop rodam em contêineres (docker-compose.yml): não precisam de instalação local.
+python-dotenv>=1.0       # lê o .env (credenciais) sem imprimi-las
+psycopg[binary]>=3.2     # Supabase (PostgreSQL)
+pymongo>=4.9             # MongoDB Atlas
+dnspython>=2.6           # URI mongodb+srv://
+streamlit>=1.50          # painel
+plotly>=5.24             # gráficos do painel e visualização interativa
+shapely>=2.0             # orientação dos polígonos do mapa (uma vez)
+pillow>=10               # recorte das capturas de tela
+websocket-client>=1.8    # capturas do painel via Chrome (app/capturas.py)
+ipykernel>=6.29          # executar os notebooks

@@ -1,0 +1,61 @@
+== Physical Plan ==
+AdaptiveSparkPlan (11)
++- Window (10)
+   +- Sort (9)
+      +- Window (8)
+         +- Sort (7)
+            +- Exchange (6)
+               +- Project (5)
+                  +- Window (4)
+                     +- Sort (3)
+                        +- Exchange (2)
+                           +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [11]: [ano#2305, codigo_uf#2306, sigla_uf#2307, regiao#2308, inscritos#2309L, presentes_dia1#2310L, taxa_falta_algum_dia#2311, media_mt#2312, media_redacao#2313, populacao#2314L, inscritos_100mil_hab#2315]
+Batched: true
+Location: InMemoryFileIndex [hdfs://namenode:8020/datalake/silver/indicadores_uf_ano]
+ReadSchema: struct<ano:int,codigo_uf:tinyint,sigla_uf:string,regiao:string,inscritos:bigint,presentes_dia1:bigint,taxa_falta_algum_dia:double,media_mt:double,media_redacao:double,populacao:bigint,inscritos_100mil_hab:double>
+
+(2) Exchange
+Input [11]: [ano#2305, codigo_uf#2306, sigla_uf#2307, regiao#2308, inscritos#2309L, presentes_dia1#2310L, taxa_falta_algum_dia#2311, media_mt#2312, media_redacao#2313, populacao#2314L, inscritos_100mil_hab#2315]
+Arguments: hashpartitioning(sigla_uf#2307, 24), ENSURE_REQUIREMENTS, [plan_id=2082]
+
+(3) Sort
+Input [11]: [ano#2305, codigo_uf#2306, sigla_uf#2307, regiao#2308, inscritos#2309L, presentes_dia1#2310L, taxa_falta_algum_dia#2311, media_mt#2312, media_redacao#2313, populacao#2314L, inscritos_100mil_hab#2315]
+Arguments: [sigla_uf#2307 ASC NULLS FIRST, ano#2305 ASC NULLS FIRST], false, 0
+
+(4) Window
+Input [11]: [ano#2305, codigo_uf#2306, sigla_uf#2307, regiao#2308, inscritos#2309L, presentes_dia1#2310L, taxa_falta_algum_dia#2311, media_mt#2312, media_redacao#2313, populacao#2314L, inscritos_100mil_hab#2315]
+Arguments: [avg(media_mt#2312) windowspecdefinition(sigla_uf#2307, ano#2305 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -2, currentrow$())) AS media_mt_movel3#2328, lag(media_mt#2312, -1, null) windowspecdefinition(sigla_uf#2307, ano#2305 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -1, -1)) AS _we0#2343], [sigla_uf#2307], [ano#2305 ASC NULLS FIRST]
+
+(5) Project
+Output [13]: [ano#2305, codigo_uf#2306, sigla_uf#2307, regiao#2308, inscritos#2309L, presentes_dia1#2310L, taxa_falta_algum_dia#2311, media_mt#2312, media_redacao#2313, populacao#2314L, inscritos_100mil_hab#2315, media_mt_movel3#2328, (media_mt#2312 - _we0#2343) AS var_media_mt#2342]
+Input [13]: [ano#2305, codigo_uf#2306, sigla_uf#2307, regiao#2308, inscritos#2309L, presentes_dia1#2310L, taxa_falta_algum_dia#2311, media_mt#2312, media_redacao#2313, populacao#2314L, inscritos_100mil_hab#2315, media_mt_movel3#2328, _we0#2343]
+
+(6) Exchange
+Input [13]: [ano#2305, codigo_uf#2306, sigla_uf#2307, regiao#2308, inscritos#2309L, presentes_dia1#2310L, taxa_falta_algum_dia#2311, media_mt#2312, media_redacao#2313, populacao#2314L, inscritos_100mil_hab#2315, media_mt_movel3#2328, var_media_mt#2342]
+Arguments: hashpartitioning(ano#2305, 24), ENSURE_REQUIREMENTS, [plan_id=2087]
+
+(7) Sort
+Input [13]: [ano#2305, codigo_uf#2306, sigla_uf#2307, regiao#2308, inscritos#2309L, presentes_dia1#2310L, taxa_falta_algum_dia#2311, media_mt#2312, media_redacao#2313, populacao#2314L, inscritos_100mil_hab#2315, media_mt_movel3#2328, var_media_mt#2342]
+Arguments: [ano#2305 ASC NULLS FIRST, media_mt#2312 DESC NULLS LAST], false, 0
+
+(8) Window
+Input [13]: [ano#2305, codigo_uf#2306, sigla_uf#2307, regiao#2308, inscritos#2309L, presentes_dia1#2310L, taxa_falta_algum_dia#2311, media_mt#2312, media_redacao#2313, populacao#2314L, inscritos_100mil_hab#2315, media_mt_movel3#2328, var_media_mt#2342]
+Arguments: [rank(media_mt#2312) windowspecdefinition(ano#2305, media_mt#2312 DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS ranking_mt_no_ano#2359], [ano#2305], [media_mt#2312 DESC NULLS LAST]
+
+(9) Sort
+Input [14]: [ano#2305, codigo_uf#2306, sigla_uf#2307, regiao#2308, inscritos#2309L, presentes_dia1#2310L, taxa_falta_algum_dia#2311, media_mt#2312, media_redacao#2313, populacao#2314L, inscritos_100mil_hab#2315, media_mt_movel3#2328, var_media_mt#2342, ranking_mt_no_ano#2359]
+Arguments: [ano#2305 ASC NULLS FIRST, inscritos_100mil_hab#2315 DESC NULLS LAST], false, 0
+
+(10) Window
+Input [14]: [ano#2305, codigo_uf#2306, sigla_uf#2307, regiao#2308, inscritos#2309L, presentes_dia1#2310L, taxa_falta_algum_dia#2311, media_mt#2312, media_redacao#2313, populacao#2314L, inscritos_100mil_hab#2315, media_mt_movel3#2328, var_media_mt#2342, ranking_mt_no_ano#2359]
+Arguments: [rank(inscritos_100mil_hab#2315) windowspecdefinition(ano#2305, inscritos_100mil_hab#2315 DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS ranking_inscritos_100mil#2382], [ano#2305], [inscritos_100mil_hab#2315 DESC NULLS LAST]
+
+(11) AdaptiveSparkPlan
+Output [15]: [ano#2305, codigo_uf#2306, sigla_uf#2307, regiao#2308, inscritos#2309L, presentes_dia1#2310L, taxa_falta_algum_dia#2311, media_mt#2312, media_redacao#2313, populacao#2314L, inscritos_100mil_hab#2315, media_mt_movel3#2328, var_media_mt#2342, ranking_mt_no_ano#2359, ranking_inscritos_100mil#2382]
+Arguments: isFinalPlan=false
+
+

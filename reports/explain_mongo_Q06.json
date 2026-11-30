@@ -1,0 +1,556 @@
+{
+ "explainVersion": "2",
+ "stages": [
+  {
+   "$cursor": {
+    "queryPlanner": {
+     "namespace": "dw_enem.fatos",
+     "parsedQuery": {
+      "$and": [
+       {
+        "t.a": {
+         "$eq": 2023
+        }
+       },
+       {
+        "e.r": {
+         "$not": {
+          "$eq": "n\u00e3o informada"
+         }
+        }
+       },
+       {
+        "p.tr": {
+         "$not": {
+          "$eq": true
+         }
+        }
+       }
+      ]
+     },
+     "indexFilterSet": false,
+     "queryHash": "BB5FF117",
+     "planCacheShapeHash": "BB5FF117",
+     "planCacheKey": "738657BA",
+     "optimizationTimeMillis": 1,
+     "maxIndexedOrSolutionsReached": false,
+     "maxIndexedAndSolutionsReached": false,
+     "maxScansToExplodeReached": false,
+     "prunedSimilarIndexes": false,
+     "winningPlan": {
+      "isCached": false,
+      "queryPlan": {
+       "stage": "GROUP",
+       "planNodeId": 4,
+       "inputStage": {
+        "stage": "FETCH",
+        "planNodeId": 2,
+        "filter": {
+         "p.tr": {
+          "$not": {
+           "$eq": true
+          }
+         }
+        },
+        "inputStage": {
+         "stage": "IXSCAN",
+         "planNodeId": 1,
+         "keyPattern": {
+          "t.a": 1,
+          "p.rf": 1,
+          "e.r": 1
+         },
+         "indexName": "ix_ano_renda_rede",
+         "isMultiKey": false,
+         "multiKeyPaths": {
+          "t.a": [],
+          "p.rf": [],
+          "e.r": []
+         },
+         "isUnique": false,
+         "isSparse": false,
+         "isPartial": false,
+         "indexVersion": 2,
+         "direction": "forward",
+         "indexBounds": {
+          "t.a": [
+           "[2023, 2023]"
+          ],
+          "p.rf": [
+           "[MinKey, MaxKey]"
+          ],
+          "e.r": [
+           "[MinKey, \"n\u00e3o informada\")",
+           "(\"n\u00e3o informada\", MaxKey]"
+          ]
+         }
+        }
+       }
+      },
+      "slotBasedPlan": {
+       "slots": "$$RESULT=s26 env: { s5 = {\"t.a\" : 1, \"p.rf\" : 1, \"e.r\" : 1} }",
+       "stages": "[4] project [s26 = newObj(\"_id\", s19, \"media_privada\", s24, \"media_publica\", s25)] \n[4] project [s24 = \n    if (s21 == 0ll) \n    then null \n    else (doubleDoubleSumFinalize(s20) / s21) \n, s25 = \n    if (s23 == 0ll) \n    then null \n    else (doubleDoubleSumFinalize(s22) / s23) \n] \n[4] group [s19] [s20 = aggDoubleDoubleSum(\n    if (((s14 <=> \"privada\") == 0) ?: (exists(s14) && typeMatch(s14, -65))) \n    then s13 \n    else null \n), s21 = sum(\n    let [\n        l15.0 = \n            if (((s14 <=> \"privada\") == 0) ?: (exists(s14) && typeMatch(s14, -65))) \n            then s13 \n            else null \n    ] \n    in \n        if ((typeMatch(l15.0, 1088) ?: true) || !(isNumber(l15.0))) \n        then 0ll \n        else 1ll \n), s22 = aggDoubleDoubleSum(\n    if (((s14 <=> \"p\u00fablica\") == 0) ?: (exists(s14) && typeMatch(s14, -65))) \n    then s13 \n    else null \n), s23 = sum(\n    let [\n        l16.0 = \n            if (((s14 <=> \"p\u00fablica\") == 0) ?: (exists(s14) && typeMatch(s14, -65))) \n            then s13 \n            else null \n    ] \n    in \n        if ((typeMatch(l16.0, 1088) ?: true) || !(isNumber(l16.0))) \n        then 0ll \n        else 1ll \n)] spillSlots[s15, s16, s17, s18] mergingExprs[aggMergeDoubleDoubleSums(s15), sum(s16), aggMergeDoubleDoubleSums(s17), sum(s18)] \n[4] project [s19 = (s12 ?: null)] \n[4] project [s12 = traverseP(s9, lambda(l8.0) { getField(move(l8.0), \"uf\") }, 1), s13 = traverseP(s10, lambda(l9.0) { getField(move(l9.0), \"mt\") }, 1), s14 = traverseP(s8, lambda(l10.0) { getField(move(l10.0), \"r\") }, 1)] \n[2] filter {!(traverseF(s11, lambda(l3.0) { traverseF(getField(move(l3.0), \"tr\"), lambda(l4.0) { ((move(l4.0) == true) ?: false) }, false) }, false))} \n[2] nlj inner [] [s1, s2, s3, s4, s5] \n    left \n        [1] ixscan_generic IndexBounds(\"field #0['t.a']: [2023, 2023], field #1['p.rf']: [MinKey, MaxKey], field #2['e.r']: [MinKey, CollationKey(0x6ec3a36f20696e666f726d616461)), (CollationKey(0x6ec3\"...) s4 s1 s2 s3 lowPriority [] @\"46670d70-1839-4915-a7ee-27496f2432de\" @\"ix_ano_renda_rede\" true \n    right \n        [2] limit 1ll \n        [2] seek s1 s6 s7 s2 s3 s4 s5 none none [s8 = e, s9 = l, s10 = n, s11 = p] @\"46670d70-1839-4915-a7ee-27496f2432de\" true false \n"
+      }
+     },
+     "rejectedPlans": [
+      {
+       "isCached": false,
+       "stage": "PROJECTION_DEFAULT",
+       "transformBy": {
+        "e.r": 1,
+        "l.uf": 1,
+        "n.mt": 1,
+        "_id": 0
+       },
+       "inputStage": {
+        "stage": "FETCH",
+        "filter": {
+         "$and": [
+          {
+           "e.r": {
+            "$not": {
+             "$eq": "n\u00e3o informada"
+            }
+           }
+          },
+          {
+           "p.tr": {
+            "$not": {
+             "$eq": true
+            }
+           }
+          }
+         ]
+        },
+        "inputStage": {
+         "stage": "IXSCAN",
+         "keyPattern": {
+          "t.a": 1,
+          "l.uf": 1
+         },
+         "indexName": "ix_ano_uf",
+         "isMultiKey": false,
+         "multiKeyPaths": {
+          "t.a": [],
+          "l.uf": []
+         },
+         "isUnique": false,
+         "isSparse": false,
+         "isPartial": false,
+         "indexVersion": 2,
+         "direction": "forward",
+         "indexBounds": {
+          "t.a": [
+           "[2023, 2023]"
+          ],
+          "l.uf": [
+           "[MinKey, MaxKey]"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "isCached": false,
+       "stage": "PROJECTION_DEFAULT",
+       "transformBy": {
+        "e.r": 1,
+        "l.uf": 1,
+        "n.mt": 1,
+        "_id": 0
+       },
+       "inputStage": {
+        "stage": "FETCH",
+        "filter": {
+         "$and": [
+          {
+           "e.r": {
+            "$not": {
+             "$eq": "n\u00e3o informada"
+            }
+           }
+          },
+          {
+           "p.tr": {
+            "$not": {
+             "$eq": true
+            }
+           }
+          }
+         ]
+        },
+        "inputStage": {
+         "stage": "IXSCAN",
+         "keyPattern": {
+          "t.a": 1,
+          "l.reg": 1
+         },
+         "indexName": "ix_ano_regiao",
+         "isMultiKey": false,
+         "multiKeyPaths": {
+          "t.a": [],
+          "l.reg": []
+         },
+         "isUnique": false,
+         "isSparse": false,
+         "isPartial": false,
+         "indexVersion": 2,
+         "direction": "forward",
+         "indexBounds": {
+          "t.a": [
+           "[2023, 2023]"
+          ],
+          "l.reg": [
+           "[MinKey, MaxKey]"
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    "executionStats": {
+     "executionSuccess": true,
+     "nReturned": 27,
+     "executionTimeMillis": 71,
+     "totalKeysExamined": 14378,
+     "totalDocsExamined": 14372,
+     "executionStages": {
+      "stage": "project",
+      "planNodeId": 4,
+      "nReturned": 27,
+      "executionTimeMillisEstimate": 64,
+      "opens": 1,
+      "closes": 1,
+      "saveState": 5,
+      "restoreState": 5,
+      "isEOF": 1,
+      "projections": {
+       "26": "newObj(\"_id\", s19, \"media_privada\", s24, \"media_publica\", s25) "
+      },
+      "inputStage": {
+       "stage": "project",
+       "planNodeId": 4,
+       "nReturned": 27,
+       "executionTimeMillisEstimate": 64,
+       "opens": 1,
+       "closes": 1,
+       "saveState": 5,
+       "restoreState": 5,
+       "isEOF": 1,
+       "projections": {
+        "24": "\n    if (s21 == 0ll) \n    then null \n    else (doubleDoubleSumFinalize(s20) / s21) \n",
+        "25": "\n    if (s23 == 0ll) \n    then null \n    else (doubleDoubleSumFinalize(s22) / s23) \n"
+       },
+       "inputStage": {
+        "stage": "group",
+        "planNodeId": 4,
+        "nReturned": 27,
+        "executionTimeMillisEstimate": 64,
+        "opens": 1,
+        "closes": 1,
+        "saveState": 5,
+        "restoreState": 5,
+        "isEOF": 1,
+        "groupBySlots": [
+         19
+        ],
+        "expressions": {
+         "20": "aggDoubleDoubleSum(\n    if (((s14 <=> \"privada\") == 0) ?: (exists(s14) && typeMatch(s14, -65))) \n    then s13 \n    else null \n) ",
+         "21": "sum(\n    let [\n        l15.0 = \n            if (((s14 <=> \"privada\") == 0) ?: (exists(s14) && typeMatch(s14, -65))) \n            then s13 \n            else null \n    ] \n    in \n        if ((typeMatch(l15.0, 1088) ?: true) || !(isNumber(l15.0))) \n        then 0ll \n        else 1ll \n) ",
+         "22": "aggDoubleDoubleSum(\n    if (((s14 <=> \"p\u00fablica\") == 0) ?: (exists(s14) && typeMatch(s14, -65))) \n    then s13 \n    else null \n) ",
+         "23": "sum(\n    let [\n        l16.0 = \n            if (((s14 <=> \"p\u00fablica\") == 0) ?: (exists(s14) && typeMatch(s14, -65))) \n            then s13 \n            else null \n    ] \n    in \n        if ((typeMatch(l16.0, 1088) ?: true) || !(isNumber(l16.0))) \n        then 0ll \n        else 1ll \n) ",
+         "initExprs": {
+          "20": null,
+          "21": null,
+          "22": null,
+          "23": null
+         }
+        },
+        "mergingExprs": {
+         "15": "aggMergeDoubleDoubleSums(s15) ",
+         "16": "sum(s16) ",
+         "17": "aggMergeDoubleDoubleSums(s17) ",
+         "18": "sum(s18) "
+        },
+        "usedDisk": false,
+        "spills": 0,
+        "spilledBytes": 0,
+        "spilledRecords": 0,
+        "spilledDataStorageSize": 0,
+        "inputStage": {
+         "stage": "project",
+         "planNodeId": 4,
+         "nReturned": 14372,
+         "executionTimeMillisEstimate": 51,
+         "opens": 1,
+         "closes": 1,
+         "saveState": 5,
+         "restoreState": 5,
+         "isEOF": 1,
+         "projections": {
+          "19": "(s12 ?: null) "
+         },
+         "inputStage": {
+          "stage": "project",
+          "planNodeId": 4,
+          "nReturned": 14372,
+          "executionTimeMillisEstimate": 51,
+          "opens": 1,
+          "closes": 1,
+          "saveState": 5,
+          "restoreState": 5,
+          "isEOF": 1,
+          "projections": {
+           "12": "traverseP(s9, lambda(l8.0) { getField(move(l8.0), \"uf\") }, 1) ",
+           "13": "traverseP(s10, lambda(l9.0) { getField(move(l9.0), \"mt\") }, 1) ",
+           "14": "traverseP(s8, lambda(l10.0) { getField(move(l10.0), \"r\") }, 1) "
+          },
+          "inputStage": {
+           "stage": "filter",
+           "planNodeId": 2,
+           "nReturned": 14372,
+           "executionTimeMillisEstimate": 48,
+           "opens": 1,
+           "closes": 1,
+           "saveState": 5,
+           "restoreState": 5,
+           "isEOF": 1,
+           "numTested": 14372,
+           "filter": "!(traverseF(s11, lambda(l3.0) { traverseF(getField(move(l3.0), \"tr\"), lambda(l4.0) { ((move(l4.0) == true) ?: false) }, false) }, false)) ",
+           "inputStage": {
+            "stage": "nlj",
+            "planNodeId": 2,
+            "nReturned": 14372,
+            "executionTimeMillisEstimate": 22,
+            "opens": 1,
+            "closes": 1,
+            "saveState": 5,
+            "restoreState": 5,
+            "isEOF": 1,
+            "totalDocsExamined": 14372,
+            "totalKeysExamined": 14378,
+            "collectionScans": 0,
+            "collectionSeeks": 14372,
+            "indexScans": 0,
+            "indexSeeks": 1,
+            "indexesUsed": [
+             "ix_ano_renda_rede"
+            ],
+            "innerOpens": 14372,
+            "innerCloses": 1,
+            "outerProjects": [],
+            "outerCorrelated": [
+             1,
+             2,
+             3,
+             4,
+             5
+            ],
+            "outerStage": {
+             "stage": "ixscan_generic",
+             "planNodeId": 1,
+             "nReturned": 14372,
+             "executionTimeMillisEstimate": 8,
+             "opens": 1,
+             "closes": 1,
+             "saveState": 5,
+             "restoreState": 5,
+             "isEOF": 1,
+             "indexName": "ix_ano_renda_rede",
+             "keysExamined": 14378,
+             "seeks": 6,
+             "numReads": 14378,
+             "keyCheckSkipped": 14367,
+             "indexKeySlot": 4,
+             "recordIdSlot": 1,
+             "snapshotIdSlot": 2,
+             "indexIdentSlot": 3,
+             "outputSlots": [],
+             "indexKeysToInclude": "00000000000000000000000000000000"
+            },
+            "innerStage": {
+             "stage": "limit",
+             "planNodeId": 2,
+             "nReturned": 14372,
+             "executionTimeMillisEstimate": 13,
+             "opens": 14372,
+             "closes": 1,
+             "saveState": 5,
+             "restoreState": 5,
+             "isEOF": 1,
+             "limit": 1,
+             "inputStage": {
+              "stage": "seek",
+              "planNodeId": 2,
+              "nReturned": 14372,
+              "executionTimeMillisEstimate": 12,
+              "opens": 14372,
+              "closes": 1,
+              "saveState": 5,
+              "restoreState": 5,
+              "isEOF": 0,
+              "numReads": 14372,
+              "recordSlot": 6,
+              "recordIdSlot": 7,
+              "seekRecordIdSlot": 1,
+              "snapshotIdSlot": 2,
+              "indexIdentSlot": 3,
+              "indexKeySlot": 4,
+              "indexKeyPatternSlot": 5,
+              "scanFieldNames": [
+               "e",
+               "l",
+               "n",
+               "p"
+              ],
+              "scanFieldSlots": [
+               8,
+               9,
+               10,
+               11
+              ]
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "nReturned": 27,
+   "executionTimeMillisEstimate": 66
+  },
+  {
+   "$project": {
+    "media_privada": true,
+    "media_publica": true,
+    "sigla_uf": "$_id",
+    "vantagem_privada": {
+     "$subtract": [
+      "$media_privada",
+      "$media_publica"
+     ]
+    },
+    "_id": false
+   },
+   "nReturned": 27,
+   "executionTimeMillisEstimate": 66
+  },
+  {
+   "$sort": {
+    "sortKey": {
+     "vantagem_privada": -1
+    }
+   },
+   "totalDataSizeSortedBytesEstimate": 10287,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledDataStorageSize": 0,
+   "nReturned": 27,
+   "executionTimeMillisEstimate": 66
+  }
+ ],
+ "queryShapeHash": "939DD5A8B46E1C1164BD73889FA1E1A81D6BADC70FFC816E38E995329FE75BE5",
+ "serverInfo": {
+  "host": "ac-aac6ul9-shard-00-01.oi4t1fn.mongodb.net",
+  "port": 27017,
+  "version": "8.0.39-patch-a3d00565977",
+  "gitVersion": "006f5e693ffeb7c76a8833334050a8ff648c2985"
+ },
+ "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
+  "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+  "internalLookupStageIntermediateDocumentMaxSizeBytes": 16793600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 33554432,
+  "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+  "internalQueryFrameworkControl": "trySbeRestricted",
+  "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+ },
+ "command": {
+  "aggregate": "fatos",
+  "pipeline": [
+   {
+    "$match": {
+     "t.a": 2023,
+     "p.tr": {
+      "$ne": true
+     },
+     "e.r": {
+      "$ne": "n\u00e3o informada"
+     }
+    }
+   },
+   {
+    "$group": {
+     "_id": "$l.uf",
+     "media_privada": {
+      "$avg": {
+       "$cond": [
+        {
+         "$eq": [
+          "$e.r",
+          "privada"
+         ]
+        },
+        "$n.mt",
+        null
+       ]
+      }
+     },
+     "media_publica": {
+      "$avg": {
+       "$cond": [
+        {
+         "$eq": [
+          "$e.r",
+          "p\u00fablica"
+         ]
+        },
+        "$n.mt",
+        null
+       ]
+      }
+     }
+    }
+   },
+   {
+    "$project": {
+     "_id": 0,
+     "sigla_uf": "$_id",
+     "media_privada": 1,
+     "media_publica": 1,
+     "vantagem_privada": {
+      "$subtract": [
+       "$media_privada",
+       "$media_publica"
+      ]
+     }
+    }
+   },
+   {
+    "$sort": {
+     "vantagem_privada": -1
+    }
+   }
+  ],
+  "cursor": {},
+  "allowDiskUse": true,
+  "$db": "dw_enem"
+ },
+ "ok": 1.0,
+ "$clusterTime": {
+  "clusterTime": "Timestamp(1795558100, 5)",
+  "signature": {
+   "hash": "b'\\xf8\\xb4,\\xb8\\xbb\\xfd|n\\x87\\xb2Xg\\x9aoFY\\xd2U\\x11['",
+   "keyId": 7674040362385539073
+  }
+ },
+ "operationTime": "Timestamp(1795558100, 5)"
+}
