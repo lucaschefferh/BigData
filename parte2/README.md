@@ -38,7 +38,7 @@ Cluster (Docker Compose, **uma máquina**): HDFS (1 NameNode + 2 DataNodes, repl
 | `app/` | painel Streamlit (`streamlit_app.py`) e seu `requirements.txt`; ver `app/LEIAME.md` |
 | `benchmarks/` | scripts, `resultados.csv` (uma linha por execução), tamanhos e gráficos |
 | `notebooks/` | `00_parte1_revisada` … `06_visualizacoes` (executados; só agregados) |
-| `apresentacao/` | slides de 15 min (`ENEM_Big_Data_Partes_1_e_2.pptx`) e o gerador (`gerar_slides.js`; dados em `gerar_dados_slides.py`) |
+| `apresentacao/` | slides de 15 min (`ENEM_Big_Data_Partes_1_e_2.pptx`) e o gerador (`gerar_slides.js`; dados em `gerar_dados_slides.py`; gráficos da Parte 1 em `graficos_parte1.py`) |
 | `reports/` | `relatorio_final.md/.pdf` (Partes 1 e 2), figuras `p2_*`, planos de execução, validações |
 | `src/` | scripts auxiliares: `coleta_ibge_p2.py`, `validar_silver.py`, `relatorio_pdf_final.py` |
 | `requirements.txt` | dependências (inclui as da Parte 1) |

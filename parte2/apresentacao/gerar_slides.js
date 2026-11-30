@@ -77,7 +77,7 @@ function notas(slide, txt) { slide.addNotes(txt); }
     s.addText(r, { x: x + 0.25, y: 6.02, w: 3.2, h: 0.4, fontSize: 14, color: C.background2, isTextBox: true, margin: 0, objectName: `Faixa ${i + 1} (rótulo)` });
   });
   s.addText("Lucas Scheffer · Novembro de 2026", { x: 0.8, y: 6.85, w: 8, h: 0.35, fontSize: 14, color: C.background2, isTextBox: true, margin: 0, objectName: "Autoria" });
-  notas(s, "[0:45] Boa tarde. Vou apresentar o projeto inteiro, Partes 1 e 2, em 15 minutos. A pergunta que atravessa tudo está no título: para esta base e estas consultas, quando o processamento distribuído compensa, e qual banco serve melhor à análise? Os três números: 54,6 milhões de inscrições, dez edições do ENEM e cinco tecnologias comparadas com testes controlados.");
+  notas(s, "[0:35] Boa tarde. Vou apresentar as Partes 1 e 2 em 15 minutos. A pergunta que atravessa tudo está no título: quando o processamento distribuído compensa, e qual banco serve melhor à análise? Os números: 54,6 milhões de inscrições, dez edições do ENEM e cinco tecnologias comparadas com testes controlados.");
 
   // ================================================================ 2 · pergunta e roteiro
   s = pres.addSlide({ masterName: "CONTEUDO", sectionTitle: "Abertura" });
@@ -93,7 +93,7 @@ function notas(slide, txt) { slide.addNotes(txt); }
   s.addText("Parte 2 · Big Data", { x: 7.7, y: 3.9, w: 5.0, h: 0.4, fontSize: 20, bold: true, color: C.text1, isTextBox: true, margin: 0, valign: "middle", objectName: "Parte 2 (título)" });
   s.addText("HDFS e Spark, esquema estrela, Supabase × Atlas, painel e benchmarks sobre 54,6 milhões (2015–2024).", { x: 7.7, y: 4.35, w: 5.0, h: 1.0, fontSize: 16, color: C.text1, isTextBox: true, margin: 0, valign: "top", objectName: "Parte 2 (texto)" });
   s.addText("Roteiro: dados e qualidade → arquitetura → benchmarks → painel → recomendação", { x: 6.7, y: 5.85, w: 6.0, h: 0.8, fontSize: 14, color: C.text1, isTextBox: true, margin: 0, valign: "top", objectName: "Roteiro" });
-  notas(s, "[0:45] A Parte 1 respondeu perguntas sobre o desempenho no ENEM em uma máquina só, com 26 milhões de inscrições. A Parte 2 leva a mesma base para um ambiente de Big Data e muda a pergunta: deixa de ser sobre o ENEM e passa a ser sobre a tecnologia. O roteiro é: dados e qualidade, arquitetura, benchmarks, o painel, e uma recomendação.");
+  notas(s, "[0:30] A Parte 1 analisou o ENEM em uma máquina, com 26 milhões de inscrições. A Parte 2 leva a mesma base para um ambiente de Big Data e muda a pergunta: deixa de ser sobre o ENEM e passa a ser sobre a tecnologia. O roteiro: dados, arquitetura, benchmarks, painel e recomendação.");
 
   // ================================================================ 3 · Parte 1: dados e perguntas
   pres.addSection({ title: "Parte 1" });
@@ -110,7 +110,7 @@ function notas(slide, txt) { slide.addNotes(txt); }
     s.addText(String(i + 1), { x: 5.4, y: y + 0.08, w: 0.52, h: 0.52, fontSize: 16, bold: true, color: C.background1, align: "center", valign: "middle", isTextBox: true, margin: 0, objectName: `Pergunta ${i + 1} (número)` });
     s.addText(q, { x: 6.15, y, w: 6.6, h: 0.68, fontSize: 18, color: C.text1, valign: "middle", isTextBox: true, margin: 0, objectName: `Pergunta ${i + 1} (texto)` });
   });
-  notas(s, "[0:50] A fonte principal são os microdados do INEP, com 26 milhões de inscrições entre 2019 e 2024. Cruzei com a população e as malhas do IBGE para calcular taxas por habitante e desenhar os mapas. Só a conversão para Parquet já reduziu 82% do tamanho. As cinco perguntas ao lado guiaram toda a análise.");
+  notas(s, "[0:40] A fonte são os microdados do INEP, 26 milhões de inscrições de 2019 a 2024, cruzados com a população e as malhas do IBGE para calcular taxas e desenhar mapas. Só a conversão para Parquet reduziu 82% do tamanho. Estas cinco perguntas guiaram a análise.");
 
   // ================================================================ 4 · Parte 1: qualidade
   s = pres.addSlide({ masterName: "CONTEUDO", sectionTitle: "Parte 1" });
@@ -127,17 +127,26 @@ function notas(slide, txt) { slide.addNotes(txt); }
   estatistica(s, 6.9, 4.7, 5.85, 1.5, "+21 a +34 pontos", "na média de redação ao retirar as desclassificadas, a decisão de maior efeito", H.accent2, "Efeito", 32);
   notas(s, "[0:50] Cada problema de qualidade virou uma decisão registrada. A regra geral foi marcar em vez de apagar: nenhuma inscrição saiu da base. Ausentes nunca são imputados, porque quem faltou não fez a prova. Mas a decisão que mais mexeu nas conclusões foi a das redações desclassificadas, que recebem nota zero: ao separá-las, a média de redação sobe de 21 a 34 pontos. Em Matemática, as mesmas decisões quase não mudam nada.");
 
-  // ================================================================ 5 · Parte 1: achados
+  // ================================================================ 5 · Parte 1: pandemia e seleção (gráficos)
+  const FIG1 = (nome) => path.join(__dirname, nome);   // gerados por graficos_parte1.py (tamanho e fonte de slide)
   s = pres.addSlide({ masterName: "CONTEUDO", sectionTitle: "Parte 1" });
-  s.addText("O que a Parte 1 mostrou: renda, rede de ensino e seleção moldam o resultado", { placeholder: "title" });
-  const ach = [["−41%", "dos inscritos de 2020 para 2021: quem ficou tinha perfil mais favorecido (seleção, não aprendizado)", H.accent2],
-               ["459 → 687", "mediana de Matemática: escola pública com até 1 SM × privada com mais de 10 SM", H.accent1],
-               ["44% × 21%", "faltaram à prova: renda de até 1 SM × acima de 5 SM", H.accent6],
-               ["+64 a +157", "pontos da escola privada em Matemática, de RR a CE (2023)", H.accent3],
-               ["3,2×", "inscritos por habitante: Amapá × Santa Catarina (2024)", H.accent1],
-               ["+58 a +78", "pontos na redação válida de 2019 a 2024, em todas as regiões", H.accent2]];
-  ach.forEach(([n, r, cor], i) => estatistica(s, 0.6 + (i % 3) * 4.1, 1.95 + Math.floor(i / 3) * 2.45, 3.9, 2.25, n, r, cor, `Achado ${i + 1}`, 32));
-  notas(s, "[1:00] Os achados, em seis números. A queda de 41% nos inscritos entre 2020 e 2021 mudou quem faz a prova: a nota subiu, mas por seleção. A renda e o tipo de escola explicam muito da nota. O absenteísmo é o dobro entre quem tem renda de até um salário mínimo. A vantagem da escola privada vai de 64 a 157 pontos, conforme a UF. O Amapá tem 3,2 vezes mais inscritos por habitante que Santa Catarina. E a redação válida subiu de 58 a 78 pontos entre 2019 e 2024, em todas as regiões.");
+  s.addText("A pandemia mudou quem faz a prova, e a nota subiu junto", { placeholder: "title" });
+  s.addImage({ path: FIG1("p1_inscritos_100mil.png"), x: 0.6, y: 1.9, w: 5.95, h: 3.1, altText: "Inscritos por 100 mil habitantes, 2019–2024: queda de 42% de 2020 para 2021", objectName: "Gráfico: inscritos por 100 mil" });
+  s.addImage({ path: FIG1("p1_redacao_regiao.png"), x: 6.8, y: 1.9, w: 5.95, h: 3.1, altText: "Nota média da redação por região, 2019–2024: alta em todas as regiões", objectName: "Gráfico: redação por região" });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 5.25, w: 12.15, h: 1.5, rectRadius: 0.12, fill: { color: C.accent1 }, line: { color: C.accent1, width: 0 }, objectName: "Conclusão (cartão)" });
+  s.addText([{ text: "Seleção, não aprendizado: ", options: { bold: true } },
+             { text: "quando as inscrições por habitante caem 42%, ficam na prova os candidatos de perfil mais favorecido, e a média sobe (redação: +58 a +78 pontos de 2019 a 2024, em todas as regiões)." }],
+    { x: 0.9, y: 5.3, w: 11.6, h: 1.4, fontSize: 18, color: C.background1, valign: "middle", isTextBox: true, margin: 0, objectName: "Conclusão (texto)" });
+  notas(s, "[0:50] Este é o achado que mais muda a leitura dos dados. À esquerda, as inscrições por habitante caem 42% de 2020 para 2021 e ainda não voltaram ao nível de antes da pandemia. À direita, a redação sobe em todas as regiões no mesmo período. Parece melhora, mas é seleção: quem deixou de fazer a prova era, em média, quem tinha menos renda. Por isso comparar médias entre anos exige cuidado.");
+
+  // ================================================================ 6 · Parte 1: renda e escola (gráficos)
+  s = pres.addSlide({ masterName: "CONTEUDO", sectionTitle: "Parte 1" });
+  s.addText("Renda e tipo de escola moldam a nota, e a distância varia por UF", { placeholder: "title" });
+  s.addImage({ path: FIG1("p1_mt_renda_rede.png"), x: 0.6, y: 1.9, w: 7.3, h: 3.5, altText: "Nota de Matemática por faixa de renda e rede da escola, 2019–2023", objectName: "Gráfico: MT por renda e rede" });
+  s.addImage({ path: FIG1("p1_publica_privada_uf.png"), x: 8.25, y: 1.9, w: 4.5, h: 4.95, altText: "Vantagem da escola privada em Matemática por UF, 2023: de +64 (RR) a +157 (CE)", objectName: "Gráfico: pública × privada por UF" });
+  estatistica(s, 0.6, 5.55, 3.55, 1.2, "44% × 21%", "faltaram: renda até 1 SM × acima de 5 SM", H.accent6, "Apoio 1", 26);
+  estatistica(s, 4.35, 5.55, 3.55, 1.2, "r = 0,81", "renda média × nota de MT, entre as UFs", H.accent1, "Apoio 2", 26);
+  notas(s, "[0:50] Renda e escola. À esquerda, cada faixa de renda desloca toda a distribuição de Matemática para cima, de 459 a 687 de mediana, e a escola privada fica à frente dentro de todas as faixas. À direita, a vantagem da privada existe em todas as UFs, mas vai de 64 pontos em Roraima a 157 no Ceará. A renda também pesa na presença: entre os mais pobres, 44% faltam à prova, contra 21% acima de cinco salários mínimos.");
 
   // ================================================================ 6 · Parte 2: arquitetura
   pres.addSection({ title: "Parte 2" });
