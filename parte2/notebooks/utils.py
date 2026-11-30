@@ -15,7 +15,7 @@ from dotenv import load_dotenv
 from IPython.display import Image, Markdown, display
 
 RAIZ = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(RAIZ / "parte1" / "src"), str(RAIZ / "src"), str(RAIZ / "app"), str(RAIZ / "benchmarks")]
+sys.path[:0] = [str(RAIZ.parent / "parte1" / "src"), str(RAIZ / "src"), str(RAIZ / "app"), str(RAIZ / "benchmarks")]
 load_dotenv(RAIZ / ".env")
 import enem  # noqa: E402  (estilo da Parte 1; as figuras da Parte 2 vão para reports/figuras)
 enem.FIGURAS = RAIZ / "reports" / "figuras"

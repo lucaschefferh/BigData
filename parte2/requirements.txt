@@ -1,5 +1,5 @@
-# Dependências ADICIONAIS da Parte 2 (instale junto com o requirements.txt da Parte 1, que não foi alterado):
-#   pip install -r requirements.txt -r requirements_parte2.txt
+# Dependências da Parte 2 (inclui as da Parte 1). Uso, dentro de parte2/:  pip install -r requirements.txt
+-r ../parte1/requirements.txt
 # O Spark e o Hadoop rodam em contêineres (docker-compose.yml): não precisam de instalação local.
 python-dotenv>=1.0       # lê o .env (credenciais) sem imprimi-las
 psycopg[binary]>=3.2     # Supabase (PostgreSQL)

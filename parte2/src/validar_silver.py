@@ -15,7 +15,7 @@ spark = spark[spark.ano.between(2019, 2024)].rename(columns={"valor": "spark"})
 con = duckdb.connect()
 linhas = []
 for tabela in ("resultados", "participantes"):
-    q = f"read_parquet('{RAIZ}/data/silver/{tabela}/**/*.parquet', hive_partitioning=true)"
+    q = f"read_parquet('{RAIZ.parent}/data/silver/{tabela}/**/*.parquet', hive_partitioning=true)"
     cols = con.sql(f"DESCRIBE SELECT * FROM {q}").df()
     aggs = ["COUNT(*) AS __n"]
     for nome, tipo in zip(cols.column_name, cols.column_type):

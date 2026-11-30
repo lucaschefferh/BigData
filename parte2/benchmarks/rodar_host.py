@@ -29,7 +29,7 @@ def main():
             consulta = "media_mt_por_ano_uf" if exp == "E1" else "duplicatas_hash_75_colunas"
             for tecnologia in ("pandas", "duckdb"):
                 for nome, n in conjuntos.items():
-                    caminho = RAIZ / "data" / "gold" / "bench" / nome
+                    caminho = RAIZ.parent / "data" / "gold" / "bench" / nome
                     print(f"{exp} {tecnologia} {nome} ...", flush=True)
                     base = {"Experimento": exp, "Tecnologia": tecnologia, "Formato": "parquet",
                             "Fracao_dados": round(n / TOTAL, 4), "Executores": 1, "consulta": consulta,

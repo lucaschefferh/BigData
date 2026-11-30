@@ -2,7 +2,7 @@
 
 **Projeto Final — Big Data e Data Analytics · Partes 1 e 2**  
 Repositório: <https://github.com/lucaschefferh/BigData> · Painel: **[a publicar — seção 7]**  
-Notebooks: `parte1/notebooks/01_eda`, `02_limpeza`, `03_visualizacoes` (Parte 1) e `notebooks/00`–`06` (Parte 2) · Reprodução: `README.md`
+Notebooks: `parte1/notebooks/01_eda`, `02_limpeza`, `03_visualizacoes` (Parte 1) e `parte2/notebooks/00`–`06` (Parte 2) · Reprodução: `README.md`
 
 > **Estado do documento:** seções 2–9 estão escritas com resultados medidos. A seção 7 está escrita, mas o **link público do painel** está **[PENDENTE]** (publicação no Streamlit Community Cloud).
 
@@ -71,7 +71,7 @@ coincide com a queda de 41% nos inscritos (efeito de seleção, e não de aprend
 a 687 (privada, mais de 10 SM); o absenteísmo é de 44% na renda mais baixa contra 21% acima de 5 SM; a vantagem da escola privada em
 Matemática vai de +64 pontos (RR) a +157 (CE).
 
-![Redação por região](../parte1/reports/figuras/v01_redacao_regiao.png)
+![Redação por região](../../parte1/reports/figuras/v01_redacao_regiao.png)
 
 ## 4. Arquitetura da Parte 2
 

@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 RAIZ = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(RAIZ / "parte1" / "src"))
+sys.path.insert(0, str(RAIZ.parent / "parte1" / "src"))
 import enem  # noqa: E402
 enem.FIGURAS = RAIZ / "reports" / "figuras"   # figuras da Parte 2
 

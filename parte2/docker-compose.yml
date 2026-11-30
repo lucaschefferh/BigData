@@ -17,8 +17,8 @@ x-spark: &spark
   networks: [bigdata]
   volumes:
     - ./spark:/opt/jobs:ro
-    - ./data/bronze:/bronze_local:ro
-    - ./data/gold:/gold_local
+    - ../data/bronze:/bronze_local:ro
+    - ../data/gold:/gold_local
     - ./spark-events:/spark-events
     - ./reports:/reports
     - ./benchmarks:/benchmarks
@@ -60,8 +60,8 @@ services:
     # o driver roda aqui; o metastore (Derby embutido) fica num volume para o catálogo sobreviver às sessões
     volumes:
       - ./spark:/opt/jobs:ro
-      - ./data/bronze:/bronze_local:ro
-      - ./data/gold:/gold_local
+      - ../data/bronze:/bronze_local:ro
+      - ../data/gold:/gold_local
       - ./spark-events:/spark-events
       - ./reports:/reports
       - ./benchmarks:/benchmarks

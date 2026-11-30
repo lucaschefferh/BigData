@@ -7,7 +7,7 @@ arquivos existentes):
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "parte1" / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "parte1" / "src"))
 import coleta_ibge  # noqa: E402
 
 coleta_ibge.ANOS_ESTIMATIVA = [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2024]

@@ -18,7 +18,7 @@ from dotenv import load_dotenv, set_key
 
 RAIZ = Path(__file__).resolve().parents[1]
 load_dotenv(RAIZ / ".env")
-SERV = RAIZ / "data" / "gold" / "servico"
+SERV = RAIZ.parent / "data" / "gold" / "servico"
 LOTE = 100_000
 REGISTRO = RAIZ / "benchmarks" / "cargas.csv"
 

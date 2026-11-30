@@ -28,7 +28,7 @@ from pymongo import ASCENDING, MongoClient
 
 RAIZ = Path(__file__).resolve().parents[1]
 load_dotenv(RAIZ / ".env")
-SERV = RAIZ / "data" / "gold" / "servico"
+SERV = RAIZ.parent / "data" / "gold" / "servico"
 LOTE = 5_000
 LIMITE_MB = 480
 REGISTRO = RAIZ / "benchmarks" / "cargas.csv"

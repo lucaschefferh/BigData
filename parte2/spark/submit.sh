@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Uso: spark/submit.sh <job.py> [args...]   (roda o job no cluster, a partir da raiz do repositório)
+# Uso: spark/submit.sh <job.py> [args...]   (roda o job no cluster, a partir da pasta parte2/)
 set -euo pipefail
 job="$1"; shift
 docker compose exec -T -w /opt/jobs spark-master /opt/spark/bin/spark-submit \

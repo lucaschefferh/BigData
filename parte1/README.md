@@ -3,7 +3,7 @@
 Projeto Final, Etapa 1 — Big Data e Data Analytics. Coleta, análise exploratória, limpeza e visualização dos microdados do ENEM
 (≈ 26 milhões de inscrições), integrados à população e às malhas do IBGE.
 
-Relatório: `parte1/reports/relatorio.md` / `relatorio.pdf` (7 páginas). A Parte 2 está na raiz do repositório ([`README.md`](../README.md)).
+Relatório: `parte1/reports/relatorio.md` / `relatorio.pdf` (7 páginas). A Parte 2 está em [`parte2/`](../parte2/README.md).
 
 ## Estrutura
 
@@ -22,7 +22,7 @@ Os comandos rodam a partir da raiz do repositório. Requisitos: Python ≥ 3.11,
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r parte1/requirements.txt
 
 python parte1/src/coleta.py          # ENEM 2019–2024: download, Parquet, metadados  (~15–30 min)
 python parte1/src/coleta_ibge.py     # IBGE: população UF/município, municípios, malha (~1 min)
