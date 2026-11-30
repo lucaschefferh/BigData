@@ -1,5 +1,5 @@
 """Gráficos de desempenho da Parte 2 (a partir de benchmarks/resultados.csv): reports/figuras/p2_perf_*.png.
-Medianas descartam a 1ª repetição (execução fria). Paleta e estilo da Parte 1 (src/enem.py, sem alterá-lo).
+Medianas descartam a 1ª repetição (execução fria). Paleta e estilo da Parte 1 (parte1/src/enem.py).
 Uso: python benchmarks/graficos.py"""
 import sys
 from pathlib import Path
@@ -12,8 +12,9 @@ import numpy as np
 import pandas as pd
 
 RAIZ = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(RAIZ / "src"))
+sys.path.insert(0, str(RAIZ / "parte1" / "src"))
 import enem  # noqa: E402
+enem.FIGURAS = RAIZ / "reports" / "figuras"   # figuras da Parte 2
 
 TOTAL = 54_629_733
 enem.estilo()

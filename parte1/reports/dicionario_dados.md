@@ -1,6 +1,6 @@
 # Dicionário de dados — variáveis usadas
 
-Gerado por `src/dicionario.py` a partir dos dicionários oficiais do INEP (2019–2024).
+Gerado por `parte1/src/dicionario.py` a partir dos dicionários oficiais do INEP (2019–2024).
 A lista completa, com os anos em que cada variável aparece, está em `dicionario_dados.csv`.
 
 | Variável | Descrição | Tipo | Anos | Domínio |

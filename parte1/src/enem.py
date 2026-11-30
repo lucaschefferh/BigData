@@ -17,11 +17,11 @@ import duckdb
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 
-RAIZ = Path(__file__).resolve().parents[1]
+RAIZ = Path(__file__).resolve().parents[2]   # raiz do repositório (data/ e certs/ são compartilhados)
 BRONZE = RAIZ / "data" / "bronze"
 SILVER = RAIZ / "data" / "silver"
 GOLD = RAIZ / "data" / "gold"
-FIGURAS = RAIZ / "reports" / "figuras"
+FIGURAS = RAIZ / "parte1" / "reports" / "figuras"   # a Parte 2 redefine para reports/figuras
 
 PQ = BRONZE / "enem" / "parquet"
 ANOS_UNICO = [2019, 2020, 2021, 2022, 2023]

@@ -14,9 +14,11 @@ import pandas as pd
 from dotenv import load_dotenv
 from IPython.display import Image, Markdown, display
 
-RAIZ = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(RAIZ / "src"), str(RAIZ / "app"), str(RAIZ / "benchmarks")]
+RAIZ = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(RAIZ / "parte1" / "src"), str(RAIZ / "src"), str(RAIZ / "app"), str(RAIZ / "benchmarks")]
 load_dotenv(RAIZ / ".env")
+import enem  # noqa: E402  (estilo da Parte 1; as figuras da Parte 2 vão para reports/figuras)
+enem.FIGURAS = RAIZ / "reports" / "figuras"
 REEXECUTAR = os.environ.get("REEXECUTAR", "0") == "1"
 PY = f'"{sys.executable}"'   # com aspas: o caminho do projeto tem espaços
 pd.set_option("display.width", 160, "display.max_columns", 30, "display.float_format", lambda x: f"{x:,.2f}")

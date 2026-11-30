@@ -1,6 +1,6 @@
 # Log de limpeza
 
-Gerado por `src/limpeza.py`. Nenhuma inscrição é removida da silver (26,011,116 linhas antes e depois); as decisões anulam valores impossíveis ou criam indicadores.
+Gerado por `parte1/src/limpeza.py`. Nenhuma inscrição é removida da silver (26,011,116 linhas antes e depois); as decisões anulam valores impossíveis ou criam indicadores.
 
 | # | Problema | Decisão | Justificativa | Linhas afetadas |
 |---|---|---|---|---|

@@ -1,7 +1,7 @@
 """Gera o dicionário de dados em português a partir dos dicionários do INEP.
 
 Uso:
-    python src/dicionario.py
+    python parte1/src/dicionario.py
 
 Lê os .xlsx extraídos pela coleta (um por ano), normaliza o formato
 "variável + linhas de categoria" e produz:
@@ -17,9 +17,9 @@ from pathlib import Path
 
 import pandas as pd
 
-RAIZ = Path(__file__).resolve().parents[1]
+RAIZ = Path(__file__).resolve().parents[2]   # raiz do repositório (data/ e certs/ são compartilhados)
 DIR_DICIONARIO = RAIZ / "data" / "bronze" / "enem" / "dicionario"
-DIR_REPORTS = RAIZ / "reports"
+DIR_REPORTS = RAIZ / "parte1" / "reports"
 
 # Variáveis que o projeto usa (o restante fica no CSV completo)
 USADAS = [
@@ -116,7 +116,7 @@ def main() -> None:
     linhas = [
         "# Dicionário de dados — variáveis usadas",
         "",
-        "Gerado por `src/dicionario.py` a partir dos dicionários oficiais do INEP (2019–2024).",
+        "Gerado por `parte1/src/dicionario.py` a partir dos dicionários oficiais do INEP (2019–2024).",
         "A lista completa, com os anos em que cada variável aparece, está em `dicionario_dados.csv`.",
         "",
         "| Variável | Descrição | Tipo | Anos | Domínio |",

@@ -1,8 +1,8 @@
 """Coleta dos microdados do ENEM (INEP) e conversão para Parquet.
 
 Uso:
-    python src/coleta.py                 # 2019–2024
-    python src/coleta.py --anos 2019     # só um ano (teste)
+    python parte1/src/coleta.py                 # 2019–2024
+    python parte1/src/coleta.py --anos 2019     # só um ano (teste)
 
 Etapas por ano: download do zip (com retry e skip se já existir) → extração do
 CSV principal e do dicionário → conversão para Parquet (DuckDB, em streaming) →
@@ -24,12 +24,12 @@ from pathlib import Path
 import duckdb
 import requests
 
-RAIZ = Path(__file__).resolve().parents[1]
+RAIZ = Path(__file__).resolve().parents[2]   # raiz do repositório (data/ e certs/ são compartilhados)
 DIR_ZIP = RAIZ / "data" / "bronze" / "enem" / "zip"
 DIR_CSV = RAIZ / "data" / "bronze" / "enem" / "csv"
 DIR_PARQUET = RAIZ / "data" / "bronze" / "enem" / "parquet"
 DIR_DICIONARIO = RAIZ / "data" / "bronze" / "enem" / "dicionario"
-ARQ_METADADOS = RAIZ / "reports" / "metadados_coleta.csv"
+ARQ_METADADOS = RAIZ / "parte1" / "reports" / "metadados_coleta.csv"
 
 URL_BASE = "https://download.inep.gov.br/microdados/microdados_enem_{ano}.zip"
 ANOS_PADRAO = list(range(2019, 2025))

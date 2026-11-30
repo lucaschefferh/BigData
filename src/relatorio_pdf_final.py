@@ -3,7 +3,7 @@
 Uso:
     python src/relatorio_pdf_final.py
 
-(O relatório da Parte 1 continua sendo gerado por src/relatorio_pdf.py, que não foi alterado.)
+(O relatório da Parte 1 continua sendo gerado por parte1/src/relatorio_pdf.py.)
 """
 
 from __future__ import annotations

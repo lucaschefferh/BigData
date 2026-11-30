@@ -1,7 +1,7 @@
 """Coleta da segunda fonte: IBGE (população, municípios e malha das UFs).
 
 Uso:
-    python src/coleta_ibge.py
+    python parte1/src/coleta_ibge.py
 
 Saídas em data/bronze/ibge/:
     populacao_uf.parquet         UF × ano (2019–2024)
@@ -23,7 +23,7 @@ from pathlib import Path
 import pandas as pd
 import requests
 
-RAIZ = Path(__file__).resolve().parents[1]
+RAIZ = Path(__file__).resolve().parents[2]   # raiz do repositório (data/ e certs/ são compartilhados)
 DIR_IBGE = RAIZ / "data" / "bronze" / "ibge"
 
 API = "https://servicodados.ibge.gov.br/api"

@@ -2,7 +2,7 @@
 
 **Projeto Final — Big Data e Data Analytics · Partes 1 e 2**  
 Repositório: <https://github.com/lucaschefferh/BigData> · Painel: **[a publicar — seção 7]**  
-Notebooks: `notebooks/01_eda`, `02_limpeza`, `03_visualizacoes` (Parte 1, inalterados) e `notebooks/parte2/00`–`06` (Parte 2) · Reprodução: `README.md`
+Notebooks: `parte1/notebooks/01_eda`, `02_limpeza`, `03_visualizacoes` (Parte 1) e `notebooks/00`–`06` (Parte 2) · Reprodução: `README.md`
 
 > **Estado do documento:** seções 2–9 estão escritas com resultados medidos. A seção 7 está escrita, mas o **link público do painel** está **[PENDENTE]** (publicação no Streamlit Community Cloud).
 
@@ -49,7 +49,7 @@ o esquema estrela relacional ou o modelo de documentos responde melhor? (c) quan
 (2019–2024); na Parte 2 a base foi ampliada para **54.629.733** com as edições 2015–2018, porque o enunciado exige no mínimo 50 milhões
 de linhas e essas edições mantêm o layout de 2019 (o mesmo conjunto de colunas e as mesmas categorias de renda e escola).
 
-**Principais problemas de qualidade e decisões** (log completo em `reports/log_limpeza.md`; princípio: *marcar em vez de apagar*):
+**Principais problemas de qualidade e decisões** (log completo em `parte1/reports/log_limpeza.md`; princípio: *marcar em vez de apagar*):
 
 | Problema | Decisão | Linhas afetadas |
 |---|---|---|
@@ -71,7 +71,7 @@ coincide com a queda de 41% nos inscritos (efeito de seleção, e não de aprend
 a 687 (privada, mais de 10 SM); o absenteísmo é de 44% na renda mais baixa contra 21% acima de 5 SM; a vantagem da escola privada em
 Matemática vai de +64 pontos (RR) a +157 (CE).
 
-![Redação por região](figuras/v01_redacao_regiao.png)
+![Redação por região](../parte1/reports/figuras/v01_redacao_regiao.png)
 
 ## 4. Arquitetura da Parte 2
 

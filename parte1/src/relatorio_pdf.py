@@ -1,7 +1,7 @@
 """Converte reports/relatorio.md em reports/relatorio.pdf (A4) e informa o número de páginas.
 
 Uso:
-    python src/relatorio_pdf.py
+    python parte1/src/relatorio_pdf.py
 """
 
 from __future__ import annotations
@@ -11,9 +11,9 @@ from pathlib import Path
 import markdown
 from weasyprint import HTML
 
-RAIZ = Path(__file__).resolve().parents[1]
-ORIGEM = RAIZ / "reports" / "relatorio.md"
-DESTINO = RAIZ / "reports" / "relatorio.pdf"
+RAIZ = Path(__file__).resolve().parents[2]
+ORIGEM = RAIZ / "parte1" / "reports" / "relatorio.md"
+DESTINO = RAIZ / "parte1" / "reports" / "relatorio.pdf"
 LIMITE_PAGINAS = 10
 
 CSS = """

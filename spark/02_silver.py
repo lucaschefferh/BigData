@@ -1,4 +1,4 @@
-"""Silver em PySpark: reescreve a limpeza da Parte 1 (src/limpeza.py) sobre a Bronze no HDFS.
+"""Silver em PySpark: reescreve a limpeza da Parte 1 (parte1/src/limpeza.py) sobre a Bronze no HDFS.
 
 Duas tabelas, como na Parte 1 (em 2024 perfil e notas não têm chave em comum):
   /datalake/silver/resultados     notas, presença, redação, escola      (ano, sigla_uf)

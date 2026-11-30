@@ -1,7 +1,7 @@
 """Limpeza e tratamento: bronze → silver (+ agregados gold) e log de limpeza.
 
 Uso:
-    python src/limpeza.py
+    python parte1/src/limpeza.py
 
 Saídas:
     data/silver/resultados/ano=<ano>/dados.parquet     uma linha por inscrição (2019–2024)
@@ -305,7 +305,7 @@ def main() -> None:
           ON p.codigo = r.codigo_municipio_prova AND p.ano = r.ano
     """).df()
     integ["pct_sem_correspondencia"] = (100 * integ.sem_correspondencia / integ.registros).round(4)
-    integ.to_csv(enem.RAIZ / "reports" / "integracao.csv", index=False)
+    integ.to_csv(enem.RAIZ / "parte1" / "reports" / "integracao.csv", index=False)
     registrar("Integração com IBGE (municípios e população)",
               "Join por código IBGE de 7 dígitos (município) e 2 dígitos (UF) × ano; ver reports/integracao.csv",
               "Necessário para região, taxas por 100 mil e mapa",
@@ -315,13 +315,13 @@ def main() -> None:
               "Única forma de ter denominador anual; quebra de série 2021→2022 declarada como limitação", 27 * 2)
 
     log = pd.DataFrame(LOG)
-    log.to_csv(enem.RAIZ / "reports" / "log_limpeza.csv", index=False)
-    linhas = ["# Log de limpeza", "", "Gerado por `src/limpeza.py`. Nenhuma inscrição é removida da silver "
+    log.to_csv(enem.RAIZ / "parte1" / "reports" / "log_limpeza.csv", index=False)
+    linhas = ["# Log de limpeza", "", "Gerado por `parte1/src/limpeza.py`. Nenhuma inscrição é removida da silver "
               f"({n:,} linhas antes e depois); as decisões anulam valores impossíveis ou criam indicadores.", "",
               "| # | Problema | Decisão | Justificativa | Linhas afetadas |", "|---|---|---|---|---|"]
     linhas += [f"| {i} | {r.problema} | {r.decisao} | {r.justificativa} | {r.linhas_afetadas:,} |"
                for i, r in enumerate(log.itertuples(), 1)]
-    (enem.RAIZ / "reports" / "log_limpeza.md").write_text("\n".join(linhas) + "\n", encoding="utf-8")
+    (enem.RAIZ / "parte1" / "reports" / "log_limpeza.md").write_text("\n".join(linhas) + "\n", encoding="utf-8")
 
     print(f"silver/resultados: {n_res:,} linhas | silver/participantes: {n_par:,} linhas")
     print(integ.to_string(index=False))

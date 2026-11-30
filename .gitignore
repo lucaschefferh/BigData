@@ -24,7 +24,7 @@ __pycache__/
 certs/
 
 # Material da disciplina (não redistribuir)
-Projeto - Descrição*.pdf
+enunciados/
 
 # Segredos e arquivos temporários
 .env
@@ -39,5 +39,3 @@ Projeto - Descrição*.pdf
 spark-events/
 hdfs/data/
 
-# Enunciado da Parte 2 (material da disciplina)
-Parte 2/
