@@ -2,6 +2,8 @@
 
 Continuação da [Parte 1](../parte1/README.md). Leva a mesma base pública para um ambiente de Big Data, organiza em camadas, publica a Gold em dois bancos em nuvem e compara as tecnologias com testes controlados.
 
+**Painel publicado:** <https://bigdata-lucasscheffer.streamlit.app> · **Relatório:** `reports/relatorio_final.pdf`
+
 > **Pergunta central:** *para esta base e estas consultas, quando vale a pena usar processamento distribuído, e qual modelo de armazenamento, relacional ou de documentos, serve melhor ao consumo analítico?*
 
 **Resposta, em cinco linhas** (números medidos; detalhes no relatório, `reports/relatorio_final.pdf`):

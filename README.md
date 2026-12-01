@@ -13,6 +13,8 @@ ProjetoFinal/
 └── data/     bronze/ · silver/ · gold/ — compartilhado pelas duas partes (não versionado; os scripts o recriam)
 ```
 
+**Painel (Parte 2):** <https://bigdata-lucasscheffer.streamlit.app>
+
 Cada parte tem seu README com o passo a passo de reprodução.
 
 **Fontes:** INEP (microdados do ENEM, CC BY-ND 3.0) e IBGE (SIDRA, localidades e malhas). Os dados não são redistribuídos neste repositório.

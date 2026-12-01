@@ -1,26 +1,26 @@
-Sort  (cost=13431.03..13431.10 rows=28 width=99) (actual time=28.874..28.879 rows=27 loops=1)
+Sort  (cost=13431.03..13431.10 rows=28 width=99) (actual time=28.763..28.767 rows=27 loops=1)
   Sort Key: ((avg(CASE WHEN ((e.rede_grupo)::text = 'privada'::text) THEN f.nota_mt ELSE NULL::numeric END) - avg(CASE WHEN ((e.rede_grupo)::text = 'pública'::text) THEN f.nota_mt ELSE NULL::numeric END))) DESC
   Sort Method: quicksort  Memory: 26kB
   Buffers: shared hit=9675
-  ->  HashAggregate  (cost=13429.86..13430.35 rows=28 width=99) (actual time=28.845..28.862 rows=27 loops=1)
+  ->  HashAggregate  (cost=13429.86..13430.35 rows=28 width=99) (actual time=28.730..28.746 rows=27 loops=1)
         Group Key: g.sigla_uf
         Batches: 1  Memory Usage: 48kB
         Buffers: shared hit=9675
-        ->  Hash Join  (cost=180.31..12610.05 rows=65585 width=18) (actual time=1.037..26.093 rows=14372 loops=1)
+        ->  Hash Join  (cost=180.31..12610.05 rows=65585 width=18) (actual time=0.967..25.911 rows=14372 loops=1)
               Hash Cond: (f.municipio_prova_sk = g.municipio_sk)
               Buffers: shared hit=9675
-              ->  Nested Loop  (cost=1.94..12259.39 rows=65585 width=19) (actual time=0.131..23.200 rows=14372 loops=1)
+              ->  Nested Loop  (cost=1.94..12259.39 rows=65585 width=19) (actual time=0.066..23.082 rows=14372 loops=1)
                     Buffers: shared hit=9622
-                    ->  Hash Join  (cost=1.64..7557.20 rows=73048 width=23) (actual time=0.036..15.265 rows=14372 loops=1)
+                    ->  Hash Join  (cost=1.64..7557.20 rows=73048 width=23) (actual time=0.035..15.272 rows=14372 loops=1)
                           Hash Cond: (f.escola_sk = e.escola_sk)
                           Buffers: shared hit=820
-                          ->  Nested Loop  (cost=0.42..7238.68 rows=82179 width=16) (actual time=0.017..11.285 rows=58927 loops=1)
+                          ->  Nested Loop  (cost=0.42..7238.68 rows=82179 width=16) (actual time=0.017..11.108 rows=58927 loops=1)
                                 Buffers: shared hit=819
-                                ->  Seq Scan on dim_tempo t  (cost=0.00..1.12 rows=1 width=2) (actual time=0.007..0.009 rows=1 loops=1)
+                                ->  Seq Scan on dim_tempo t  (cost=0.00..1.12 rows=1 width=2) (actual time=0.008..0.010 rows=1 loops=1)
                                       Filter: (ano_edicao = 2023)
                                       Rows Removed by Filter: 9
                                       Buffers: shared hit=1
-                                ->  Index Scan using ix_fato_tempo on fato_inscricao f  (cost=0.42..6415.77 rows=82179 width=18) (actual time=0.009..5.483 rows=58927 loops=1)
+                                ->  Index Scan using ix_fato_tempo on fato_inscricao f  (cost=0.42..6415.77 rows=82179 width=18) (actual time=0.008..5.309 rows=58927 loops=1)
                                       Index Cond: (tempo_sk = t.tempo_sk)
                                       Buffers: shared hit=818
                           ->  Hash  (cost=1.11..1.11 rows=8 width=11) (actual time=0.007..0.008 rows=8 loops=1)
@@ -39,12 +39,12 @@ Sort  (cost=13431.03..13431.10 rows=28 width=99) (actual time=28.874..28.879 row
                                 Index Cond: (perfil_sk = f.perfil_sk)
                                 Filter: (treineiro IS NOT TRUE)
                                 Buffers: shared hit=8802
-              ->  Hash  (cost=108.72..108.72 rows=5572 width=7) (actual time=0.880..0.880 rows=5572 loops=1)
+              ->  Hash  (cost=108.72..108.72 rows=5572 width=7) (actual time=0.895..0.895 rows=5572 loops=1)
                     Buckets: 8192  Batches: 1  Memory Usage: 282kB
                     Buffers: shared hit=53
-                    ->  Seq Scan on dim_geografia g  (cost=0.00..108.72 rows=5572 width=7) (actual time=0.007..0.358 rows=5572 loops=1)
+                    ->  Seq Scan on dim_geografia g  (cost=0.00..108.72 rows=5572 width=7) (actual time=0.004..0.366 rows=5572 loops=1)
                           Buffers: shared hit=53
 Planning:
   Buffers: shared hit=28
-Planning Time: 0.529 ms
-Execution Time: 28.930 ms
+Planning Time: 0.546 ms
+Execution Time: 28.819 ms

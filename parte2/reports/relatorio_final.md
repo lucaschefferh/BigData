@@ -1,7 +1,7 @@
 # Distribuído ou não? Processamento e armazenamento para os microdados do ENEM (2015–2024)
 
 **Projeto Final — Big Data e Data Analytics · Partes 1 e 2**  
-Repositório: <https://github.com/lucaschefferh/BigData> · Painel: **[a publicar — seção 7]**  
+Repositório: <https://github.com/lucaschefferh/BigData> · Painel: <https://bigdata-lucasscheffer.streamlit.app>  
 Notebooks: `parte1/notebooks/01_eda`, `02_limpeza`, `03_visualizacoes` (Parte 1) e `parte2/notebooks/00`–`06` (Parte 2) · Reprodução: `parte2/README.md`
 
 ---
@@ -320,8 +320,8 @@ Oito visualizações analíticas no painel (incluindo o **mapa coroplético** e 
 
 ### 7.3 Publicação
 
-**Link do painel:** **[PENDENTE: publicar no Streamlit Community Cloud]**. O painel foi executado e validado localmente (`streamlit run app/streamlit_app.py`), com teste automatizado nas duas fontes e sem exceções. Para publicar:
-repositório no GitHub com a pasta `app/` e `app/requirements.txt`, e os segredos colados em *Settings → Secrets* (o `secrets.toml` não vai para o Git). No Atlas, o *Network Access* precisa permitir `0.0.0.0/0` (os IPs do Streamlit Cloud variam), o que é aceitável aqui
+**Link do painel:** <https://bigdata-lucasscheffer.streamlit.app> (Streamlit Community Cloud). Antes da publicação, o painel foi validado localmente com teste automatizado nas duas fontes e sem exceções. Publicação:
+repositório no GitHub, arquivo principal `parte2/app/streamlit_app.py` com `parte2/app/requirements.txt`, e os segredos colados em *Settings → Secrets* (o `secrets.toml` não vai para o Git). No Atlas, o *Network Access* precisa permitir `0.0.0.0/0` (os IPs do Streamlit Cloud variam), o que é aceitável aqui
 porque o usuário do painel é somente leitura e a base é pública.
 
 ## 8. Testes de desempenho

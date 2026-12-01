@@ -32,7 +32,7 @@
      "queryHash": "BB5FF117",
      "planCacheShapeHash": "BB5FF117",
      "planCacheKey": "738657BA",
-     "optimizationTimeMillis": 1,
+     "optimizationTimeMillis": 88,
      "maxIndexedOrSolutionsReached": false,
      "maxIndexedAndSolutionsReached": false,
      "maxScansToExplodeReached": false,
@@ -89,7 +89,7 @@
       },
       "slotBasedPlan": {
        "slots": "$$RESULT=s26 env: { s5 = {\"t.a\" : 1, \"p.rf\" : 1, \"e.r\" : 1} }",
-       "stages": "[4] project [s26 = newObj(\"_id\", s19, \"media_privada\", s24, \"media_publica\", s25)] \n[4] project [s24 = \n    if (s21 == 0ll) \n    then null \n    else (doubleDoubleSumFinalize(s20) / s21) \n, s25 = \n    if (s23 == 0ll) \n    then null \n    else (doubleDoubleSumFinalize(s22) / s23) \n] \n[4] group [s19] [s20 = aggDoubleDoubleSum(\n    if (((s14 <=> \"privada\") == 0) ?: (exists(s14) && typeMatch(s14, -65))) \n    then s13 \n    else null \n), s21 = sum(\n    let [\n        l15.0 = \n            if (((s14 <=> \"privada\") == 0) ?: (exists(s14) && typeMatch(s14, -65))) \n            then s13 \n            else null \n    ] \n    in \n        if ((typeMatch(l15.0, 1088) ?: true) || !(isNumber(l15.0))) \n        then 0ll \n        else 1ll \n), s22 = aggDoubleDoubleSum(\n    if (((s14 <=> \"p\u00fablica\") == 0) ?: (exists(s14) && typeMatch(s14, -65))) \n    then s13 \n    else null \n), s23 = sum(\n    let [\n        l16.0 = \n            if (((s14 <=> \"p\u00fablica\") == 0) ?: (exists(s14) && typeMatch(s14, -65))) \n            then s13 \n            else null \n    ] \n    in \n        if ((typeMatch(l16.0, 1088) ?: true) || !(isNumber(l16.0))) \n        then 0ll \n        else 1ll \n)] spillSlots[s15, s16, s17, s18] mergingExprs[aggMergeDoubleDoubleSums(s15), sum(s16), aggMergeDoubleDoubleSums(s17), sum(s18)] \n[4] project [s19 = (s12 ?: null)] \n[4] project [s12 = traverseP(s9, lambda(l8.0) { getField(move(l8.0), \"uf\") }, 1), s13 = traverseP(s10, lambda(l9.0) { getField(move(l9.0), \"mt\") }, 1), s14 = traverseP(s8, lambda(l10.0) { getField(move(l10.0), \"r\") }, 1)] \n[2] filter {!(traverseF(s11, lambda(l3.0) { traverseF(getField(move(l3.0), \"tr\"), lambda(l4.0) { ((move(l4.0) == true) ?: false) }, false) }, false))} \n[2] nlj inner [] [s1, s2, s3, s4, s5] \n    left \n        [1] ixscan_generic IndexBounds(\"field #0['t.a']: [2023, 2023], field #1['p.rf']: [MinKey, MaxKey], field #2['e.r']: [MinKey, CollationKey(0x6ec3a36f20696e666f726d616461)), (CollationKey(0x6ec3\"...) s4 s1 s2 s3 lowPriority [] @\"46670d70-1839-4915-a7ee-27496f2432de\" @\"ix_ano_renda_rede\" true \n    right \n        [2] limit 1ll \n        [2] seek s1 s6 s7 s2 s3 s4 s5 none none [s8 = e, s9 = l, s10 = n, s11 = p] @\"46670d70-1839-4915-a7ee-27496f2432de\" true false \n"
+       "stages": "[4] project [s26 = newObj(\"_id\", s19, \"media_privada\", s24, \"media_publica\", s25)] \n[4] project [s24 = \n    if (s21 == 0ll) \n    then null \n    else (doubleDoubleSumFinalize(s20) / s21) \n, s25 = \n    if (s23 == 0ll) \n    then null \n    else (doubleDoubleSumFinalize(s22) / s23) \n] \n[4] group [s19] [s20 = aggDoubleDoubleSum(\n    if (((s12 <=> \"privada\") == 0) ?: (exists(s12) && typeMatch(s12, -65))) \n    then s13 \n    else null \n), s21 = sum(\n    let [\n        l15.0 = \n            if (((s12 <=> \"privada\") == 0) ?: (exists(s12) && typeMatch(s12, -65))) \n            then s13 \n            else null \n    ] \n    in \n        if ((typeMatch(l15.0, 1088) ?: true) || !(isNumber(l15.0))) \n        then 0ll \n        else 1ll \n), s22 = aggDoubleDoubleSum(\n    if (((s12 <=> \"p\u00fablica\") == 0) ?: (exists(s12) && typeMatch(s12, -65))) \n    then s13 \n    else null \n), s23 = sum(\n    let [\n        l16.0 = \n            if (((s12 <=> \"p\u00fablica\") == 0) ?: (exists(s12) && typeMatch(s12, -65))) \n            then s13 \n            else null \n    ] \n    in \n        if ((typeMatch(l16.0, 1088) ?: true) || !(isNumber(l16.0))) \n        then 0ll \n        else 1ll \n)] spillSlots[s15, s16, s17, s18] mergingExprs[aggMergeDoubleDoubleSums(s15), sum(s16), aggMergeDoubleDoubleSums(s17), sum(s18)] \n[4] project [s19 = (s14 ?: null)] \n[4] project [s12 = traverseP(s8, lambda(l8.0) { getField(move(l8.0), \"r\") }, 1), s13 = traverseP(s10, lambda(l9.0) { getField(move(l9.0), \"mt\") }, 1), s14 = traverseP(s9, lambda(l10.0) { getField(move(l10.0), \"uf\") }, 1)] \n[2] filter {!(traverseF(s11, lambda(l3.0) { traverseF(getField(move(l3.0), \"tr\"), lambda(l4.0) { ((move(l4.0) == true) ?: false) }, false) }, false))} \n[2] nlj inner [] [s1, s2, s3, s4, s5] \n    left \n        [1] ixscan_generic IndexBounds(\"field #0['t.a']: [2023, 2023], field #1['p.rf']: [MinKey, MaxKey], field #2['e.r']: [MinKey, CollationKey(0x6ec3a36f20696e666f726d616461)), (CollationKey(0x6ec3\"...) s4 s1 s2 s3 lowPriority [] @\"46670d70-1839-4915-a7ee-27496f2432de\" @\"ix_ano_renda_rede\" true \n    right \n        [2] limit 1ll \n        [2] seek s1 s6 s7 s2 s3 s4 s5 none none [s8 = e, s9 = l, s10 = n, s11 = p] @\"46670d70-1839-4915-a7ee-27496f2432de\" true false \n"
       }
      },
      "rejectedPlans": [
@@ -212,18 +212,18 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 27,
-     "executionTimeMillis": 71,
+     "executionTimeMillis": 136,
      "totalKeysExamined": 14378,
      "totalDocsExamined": 14372,
      "executionStages": {
       "stage": "project",
       "planNodeId": 4,
       "nReturned": 27,
-      "executionTimeMillisEstimate": 64,
+      "executionTimeMillisEstimate": 47,
       "opens": 1,
       "closes": 1,
-      "saveState": 5,
-      "restoreState": 5,
+      "saveState": 4,
+      "restoreState": 4,
       "isEOF": 1,
       "projections": {
        "26": "newObj(\"_id\", s19, \"media_privada\", s24, \"media_publica\", s25) "
@@ -232,11 +232,11 @@
        "stage": "project",
        "planNodeId": 4,
        "nReturned": 27,
-       "executionTimeMillisEstimate": 64,
+       "executionTimeMillisEstimate": 47,
        "opens": 1,
        "closes": 1,
-       "saveState": 5,
-       "restoreState": 5,
+       "saveState": 4,
+       "restoreState": 4,
        "isEOF": 1,
        "projections": {
         "24": "\n    if (s21 == 0ll) \n    then null \n    else (doubleDoubleSumFinalize(s20) / s21) \n",
@@ -246,20 +246,20 @@
         "stage": "group",
         "planNodeId": 4,
         "nReturned": 27,
-        "executionTimeMillisEstimate": 64,
+        "executionTimeMillisEstimate": 47,
         "opens": 1,
         "closes": 1,
-        "saveState": 5,
-        "restoreState": 5,
+        "saveState": 4,
+        "restoreState": 4,
         "isEOF": 1,
         "groupBySlots": [
          19
         ],
         "expressions": {
-         "20": "aggDoubleDoubleSum(\n    if (((s14 <=> \"privada\") == 0) ?: (exists(s14) && typeMatch(s14, -65))) \n    then s13 \n    else null \n) ",
-         "21": "sum(\n    let [\n        l15.0 = \n            if (((s14 <=> \"privada\") == 0) ?: (exists(s14) && typeMatch(s14, -65))) \n            then s13 \n            else null \n    ] \n    in \n        if ((typeMatch(l15.0, 1088) ?: true) || !(isNumber(l15.0))) \n        then 0ll \n        else 1ll \n) ",
-         "22": "aggDoubleDoubleSum(\n    if (((s14 <=> \"p\u00fablica\") == 0) ?: (exists(s14) && typeMatch(s14, -65))) \n    then s13 \n    else null \n) ",
-         "23": "sum(\n    let [\n        l16.0 = \n            if (((s14 <=> \"p\u00fablica\") == 0) ?: (exists(s14) && typeMatch(s14, -65))) \n            then s13 \n            else null \n    ] \n    in \n        if ((typeMatch(l16.0, 1088) ?: true) || !(isNumber(l16.0))) \n        then 0ll \n        else 1ll \n) ",
+         "20": "aggDoubleDoubleSum(\n    if (((s12 <=> \"privada\") == 0) ?: (exists(s12) && typeMatch(s12, -65))) \n    then s13 \n    else null \n) ",
+         "21": "sum(\n    let [\n        l15.0 = \n            if (((s12 <=> \"privada\") == 0) ?: (exists(s12) && typeMatch(s12, -65))) \n            then s13 \n            else null \n    ] \n    in \n        if ((typeMatch(l15.0, 1088) ?: true) || !(isNumber(l15.0))) \n        then 0ll \n        else 1ll \n) ",
+         "22": "aggDoubleDoubleSum(\n    if (((s12 <=> \"p\u00fablica\") == 0) ?: (exists(s12) && typeMatch(s12, -65))) \n    then s13 \n    else null \n) ",
+         "23": "sum(\n    let [\n        l16.0 = \n            if (((s12 <=> \"p\u00fablica\") == 0) ?: (exists(s12) && typeMatch(s12, -65))) \n            then s13 \n            else null \n    ] \n    in \n        if ((typeMatch(l16.0, 1088) ?: true) || !(isNumber(l16.0))) \n        then 0ll \n        else 1ll \n) ",
          "initExprs": {
           "20": null,
           "21": null,
@@ -282,39 +282,39 @@
          "stage": "project",
          "planNodeId": 4,
          "nReturned": 14372,
-         "executionTimeMillisEstimate": 51,
+         "executionTimeMillisEstimate": 43,
          "opens": 1,
          "closes": 1,
-         "saveState": 5,
-         "restoreState": 5,
+         "saveState": 4,
+         "restoreState": 4,
          "isEOF": 1,
          "projections": {
-          "19": "(s12 ?: null) "
+          "19": "(s14 ?: null) "
          },
          "inputStage": {
           "stage": "project",
           "planNodeId": 4,
           "nReturned": 14372,
-          "executionTimeMillisEstimate": 51,
+          "executionTimeMillisEstimate": 43,
           "opens": 1,
           "closes": 1,
-          "saveState": 5,
-          "restoreState": 5,
+          "saveState": 4,
+          "restoreState": 4,
           "isEOF": 1,
           "projections": {
-           "12": "traverseP(s9, lambda(l8.0) { getField(move(l8.0), \"uf\") }, 1) ",
+           "12": "traverseP(s8, lambda(l8.0) { getField(move(l8.0), \"r\") }, 1) ",
            "13": "traverseP(s10, lambda(l9.0) { getField(move(l9.0), \"mt\") }, 1) ",
-           "14": "traverseP(s8, lambda(l10.0) { getField(move(l10.0), \"r\") }, 1) "
+           "14": "traverseP(s9, lambda(l10.0) { getField(move(l10.0), \"uf\") }, 1) "
           },
           "inputStage": {
            "stage": "filter",
            "planNodeId": 2,
            "nReturned": 14372,
-           "executionTimeMillisEstimate": 48,
+           "executionTimeMillisEstimate": 36,
            "opens": 1,
            "closes": 1,
-           "saveState": 5,
-           "restoreState": 5,
+           "saveState": 4,
+           "restoreState": 4,
            "isEOF": 1,
            "numTested": 14372,
            "filter": "!(traverseF(s11, lambda(l3.0) { traverseF(getField(move(l3.0), \"tr\"), lambda(l4.0) { ((move(l4.0) == true) ?: false) }, false) }, false)) ",
@@ -322,11 +322,11 @@
             "stage": "nlj",
             "planNodeId": 2,
             "nReturned": 14372,
-            "executionTimeMillisEstimate": 22,
+            "executionTimeMillisEstimate": 36,
             "opens": 1,
             "closes": 1,
-            "saveState": 5,
-            "restoreState": 5,
+            "saveState": 4,
+            "restoreState": 4,
             "isEOF": 1,
             "totalDocsExamined": 14372,
             "totalKeysExamined": 14378,
@@ -351,11 +351,11 @@
              "stage": "ixscan_generic",
              "planNodeId": 1,
              "nReturned": 14372,
-             "executionTimeMillisEstimate": 8,
+             "executionTimeMillisEstimate": 1,
              "opens": 1,
              "closes": 1,
-             "saveState": 5,
-             "restoreState": 5,
+             "saveState": 4,
+             "restoreState": 4,
              "isEOF": 1,
              "indexName": "ix_ano_renda_rede",
              "keysExamined": 14378,
@@ -373,22 +373,22 @@
              "stage": "limit",
              "planNodeId": 2,
              "nReturned": 14372,
-             "executionTimeMillisEstimate": 13,
+             "executionTimeMillisEstimate": 35,
              "opens": 14372,
              "closes": 1,
-             "saveState": 5,
-             "restoreState": 5,
+             "saveState": 4,
+             "restoreState": 4,
              "isEOF": 1,
              "limit": 1,
              "inputStage": {
               "stage": "seek",
               "planNodeId": 2,
               "nReturned": 14372,
-              "executionTimeMillisEstimate": 12,
+              "executionTimeMillisEstimate": 35,
               "opens": 14372,
               "closes": 1,
-              "saveState": 5,
-              "restoreState": 5,
+              "saveState": 4,
+              "restoreState": 4,
               "isEOF": 0,
               "numReads": 14372,
               "recordSlot": 6,
@@ -422,7 +422,7 @@
     }
    },
    "nReturned": 27,
-   "executionTimeMillisEstimate": 66
+   "executionTimeMillisEstimate": 48
   },
   {
    "$project": {
@@ -438,7 +438,7 @@
     "_id": false
    },
    "nReturned": 27,
-   "executionTimeMillisEstimate": 66
+   "executionTimeMillisEstimate": 48
   },
   {
    "$sort": {
@@ -451,7 +451,7 @@
    "spills": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 27,
-   "executionTimeMillisEstimate": 66
+   "executionTimeMillisEstimate": 48
   }
  ],
  "queryShapeHash": "939DD5A8B46E1C1164BD73889FA1E1A81D6BADC70FFC816E38E995329FE75BE5",
@@ -546,11 +546,11 @@
  },
  "ok": 1.0,
  "$clusterTime": {
-  "clusterTime": "Timestamp(1795558100, 5)",
+  "clusterTime": "Timestamp(1796084468, 4)",
   "signature": {
-   "hash": "b'\\xf8\\xb4,\\xb8\\xbb\\xfd|n\\x87\\xb2Xg\\x9aoFY\\xd2U\\x11['",
+   "hash": "b'\\x02\\x99>\\x85\\xd2\\x89\\xf4\\xfe\\x8bu\\x9e\\xbdJ\\xd7\\xa5\\xed\\xa0\\xe9>`'",
    "keyId": 7674040362385539073
   }
  },
- "operationTime": "Timestamp(1795558100, 5)"
+ "operationTime": "Timestamp(1796084468, 4)"
 }

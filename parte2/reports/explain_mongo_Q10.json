@@ -59,7 +59,7 @@
       },
       "slotBasedPlan": {
        "slots": "$$RESULT=s18 env: {  }",
-       "stages": "[3] project [s18 = newObj(\"_id\", s15, \"media_mt\", s16, \"provas\", s17)] \n[3] project [s15 = newObj(\"ano\", s6, \"sexo\", s7), s16 = \n    if (s13 == 0ll) \n    then null \n    else (doubleDoubleSumFinalize(s12) / s13) \n, s17 = doubleDoubleSumFinalize(s14)] \n[3] group [s6, s7] [s12 = aggDoubleDoubleSum(s8), s13 = sum(\n    if ((typeMatch(s8, 1088) ?: true) || !(isNumber(s8))) \n    then 0ll \n    else 1ll \n), s14 = aggDoubleDoubleSum(\n    if \n        if exists(s8) \n        then isNumber(s8) \n        else false \n    \n    then 1 \n    else 0 \n)] spillSlots[s9, s10, s11] mergingExprs[aggMergeDoubleDoubleSums(s9), sum(s10), aggMergeDoubleDoubleSums(s11)] \n[3] project [s6 = traverseP(s3, lambda(l12.0) { getField(move(l12.0), \"a\") }, 1), s7 = traverseP(s2, lambda(l13.0) { getField(move(l13.0), \"sx\") }, 1), s8 = traverseP(s1, lambda(l14.0) { getField(move(l14.0), \"mt\") }, 1)] \n[1] filter {(traverseF(s2, lambda(l5.0) { traverseF(getField(move(l5.0), \"v\"), lambda(l6.0) { ((move(l6.0) == true) ?: false) }, false) }, false) && !(traverseF(s2, lambda(l7.0) { traverseF(getField(move(l7.0), \"tr\"), lambda(l8.0) { ((move(l8.0) == true) ?: false) }, false) }, false)))} \n[1] scan s4 s5 none none none none none none lowPriority [s1 = n, s2 = p, s3 = t] @\"46670d70-1839-4915-a7ee-27496f2432de\" true false "
+       "stages": "[3] project [s18 = newObj(\"_id\", s15, \"media_mt\", s16, \"provas\", s17)] \n[3] project [s15 = newObj(\"ano\", s8, \"sexo\", s7), s16 = \n    if (s13 == 0ll) \n    then null \n    else (doubleDoubleSumFinalize(s12) / s13) \n, s17 = doubleDoubleSumFinalize(s14)] \n[3] group [s8, s7] [s12 = aggDoubleDoubleSum(s6), s13 = sum(\n    if ((typeMatch(s6, 1088) ?: true) || !(isNumber(s6))) \n    then 0ll \n    else 1ll \n), s14 = aggDoubleDoubleSum(\n    if \n        if exists(s6) \n        then isNumber(s6) \n        else false \n    \n    then 1 \n    else 0 \n)] spillSlots[s9, s10, s11] mergingExprs[aggMergeDoubleDoubleSums(s9), sum(s10), aggMergeDoubleDoubleSums(s11)] \n[3] project [s6 = traverseP(s1, lambda(l12.0) { getField(move(l12.0), \"mt\") }, 1), s7 = traverseP(s2, lambda(l13.0) { getField(move(l13.0), \"sx\") }, 1), s8 = traverseP(s3, lambda(l14.0) { getField(move(l14.0), \"a\") }, 1)] \n[1] filter {(traverseF(s2, lambda(l5.0) { traverseF(getField(move(l5.0), \"v\"), lambda(l6.0) { ((move(l6.0) == true) ?: false) }, false) }, false) && !(traverseF(s2, lambda(l7.0) { traverseF(getField(move(l7.0), \"tr\"), lambda(l8.0) { ((move(l8.0) == true) ?: false) }, false) }, false)))} \n[1] scan s4 s5 none none none none none none lowPriority [s1 = n, s2 = p, s3 = t] @\"46670d70-1839-4915-a7ee-27496f2432de\" true false "
       }
      },
      "rejectedPlans": []
@@ -67,18 +67,18 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 18,
-     "executionTimeMillis": 1204,
+     "executionTimeMillis": 1751,
      "totalKeysExamined": 0,
      "totalDocsExamined": 821792,
      "executionStages": {
       "stage": "project",
       "planNodeId": 3,
       "nReturned": 18,
-      "executionTimeMillisEstimate": 1203,
+      "executionTimeMillisEstimate": 1750,
       "opens": 1,
       "closes": 1,
-      "saveState": 77,
-      "restoreState": 77,
+      "saveState": 117,
+      "restoreState": 117,
       "isEOF": 1,
       "projections": {
        "18": "newObj(\"_id\", s15, \"media_mt\", s16, \"provas\", s17) "
@@ -87,14 +87,14 @@
        "stage": "project",
        "planNodeId": 3,
        "nReturned": 18,
-       "executionTimeMillisEstimate": 1203,
+       "executionTimeMillisEstimate": 1750,
        "opens": 1,
        "closes": 1,
-       "saveState": 77,
-       "restoreState": 77,
+       "saveState": 117,
+       "restoreState": 117,
        "isEOF": 1,
        "projections": {
-        "15": "newObj(\"ano\", s6, \"sexo\", s7) ",
+        "15": "newObj(\"ano\", s8, \"sexo\", s7) ",
         "16": "\n    if (s13 == 0ll) \n    then null \n    else (doubleDoubleSumFinalize(s12) / s13) \n",
         "17": "doubleDoubleSumFinalize(s14) "
        },
@@ -102,20 +102,20 @@
         "stage": "group",
         "planNodeId": 3,
         "nReturned": 18,
-        "executionTimeMillisEstimate": 1203,
+        "executionTimeMillisEstimate": 1750,
         "opens": 1,
         "closes": 1,
-        "saveState": 77,
-        "restoreState": 77,
+        "saveState": 117,
+        "restoreState": 117,
         "isEOF": 1,
         "groupBySlots": [
-         6,
+         8,
          7
         ],
         "expressions": {
-         "12": "aggDoubleDoubleSum(s8) ",
-         "13": "sum(\n    if ((typeMatch(s8, 1088) ?: true) || !(isNumber(s8))) \n    then 0ll \n    else 1ll \n) ",
-         "14": "aggDoubleDoubleSum(\n    if \n        if exists(s8) \n        then isNumber(s8) \n        else false \n    \n    then 1 \n    else 0 \n) ",
+         "12": "aggDoubleDoubleSum(s6) ",
+         "13": "sum(\n    if ((typeMatch(s6, 1088) ?: true) || !(isNumber(s6))) \n    then 0ll \n    else 1ll \n) ",
+         "14": "aggDoubleDoubleSum(\n    if \n        if exists(s6) \n        then isNumber(s6) \n        else false \n    \n    then 1 \n    else 0 \n) ",
          "initExprs": {
           "12": null,
           "13": null,
@@ -136,26 +136,26 @@
          "stage": "project",
          "planNodeId": 3,
          "nReturned": 670668,
-         "executionTimeMillisEstimate": 929,
+         "executionTimeMillisEstimate": 1358,
          "opens": 1,
          "closes": 1,
-         "saveState": 77,
-         "restoreState": 77,
+         "saveState": 117,
+         "restoreState": 117,
          "isEOF": 1,
          "projections": {
-          "6": "traverseP(s3, lambda(l12.0) { getField(move(l12.0), \"a\") }, 1) ",
+          "6": "traverseP(s1, lambda(l12.0) { getField(move(l12.0), \"mt\") }, 1) ",
           "7": "traverseP(s2, lambda(l13.0) { getField(move(l13.0), \"sx\") }, 1) ",
-          "8": "traverseP(s1, lambda(l14.0) { getField(move(l14.0), \"mt\") }, 1) "
+          "8": "traverseP(s3, lambda(l14.0) { getField(move(l14.0), \"a\") }, 1) "
          },
          "inputStage": {
           "stage": "filter",
           "planNodeId": 1,
           "nReturned": 670668,
-          "executionTimeMillisEstimate": 709,
+          "executionTimeMillisEstimate": 1142,
           "opens": 1,
           "closes": 1,
-          "saveState": 77,
-          "restoreState": 77,
+          "saveState": 117,
+          "restoreState": 117,
           "isEOF": 1,
           "numTested": 821792,
           "filter": "(traverseF(s2, lambda(l5.0) { traverseF(getField(move(l5.0), \"v\"), lambda(l6.0) { ((move(l6.0) == true) ?: false) }, false) }, false) && !(traverseF(s2, lambda(l7.0) { traverseF(getField(move(l7.0), \"tr\"), lambda(l8.0) { ((move(l8.0) == true) ?: false) }, false) }, false))) ",
@@ -163,11 +163,11 @@
            "stage": "scan",
            "planNodeId": 1,
            "nReturned": 821792,
-           "executionTimeMillisEstimate": 424,
+           "executionTimeMillisEstimate": 614,
            "opens": 1,
            "closes": 1,
-           "saveState": 77,
-           "restoreState": 77,
+           "saveState": 117,
+           "restoreState": 117,
            "isEOF": 1,
            "numReads": 821792,
            "recordSlot": 4,
@@ -191,7 +191,7 @@
     }
    },
    "nReturned": 18,
-   "executionTimeMillisEstimate": 1204
+   "executionTimeMillisEstimate": 1751
   },
   {
    "$project": {
@@ -202,7 +202,7 @@
     "_id": false
    },
    "nReturned": 18,
-   "executionTimeMillisEstimate": 1204
+   "executionTimeMillisEstimate": 1751
   },
   {
    "$sort": {
@@ -216,7 +216,7 @@
    "spills": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 18,
-   "executionTimeMillisEstimate": 1204
+   "executionTimeMillisEstimate": 1751
   }
  ],
  "queryShapeHash": "5B90C35D0816F1A3B96F71F7ED0FEC9BBA0309C2443BE5F1B0FF6BCF9E694406",
@@ -293,11 +293,11 @@
  },
  "ok": 1.0,
  "$clusterTime": {
-  "clusterTime": "Timestamp(1795558103, 3)",
+  "clusterTime": "Timestamp(1796084471, 10)",
   "signature": {
-   "hash": "b'\\x13\\xf4\\x07\\xe5\\t\\xd0M\\xef\\xde.4\\xef\\xedR\\x1a?g\\xd9\\x11/'",
+   "hash": "b'\\xd7\\xab\\xeb\\x9f\\x93\\xff\\xe0\\xe8\\x81\\xec\\x86h\\xd0`+\\xa8E\\x00n\\xf3'",
    "keyId": 7674040362385539073
   }
  },
- "operationTime": "Timestamp(1795558103, 3)"
+ "operationTime": "Timestamp(1796084471, 10)"
 }
