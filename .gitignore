@@ -39,3 +39,7 @@ enunciados/
 spark-events/
 hdfs/data/
 
+
+# Travas de editores (LibreOffice/OnlyOffice/MS Office)
+.~lock.*#
+~$*
